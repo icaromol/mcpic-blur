@@ -97,7 +97,7 @@ Security problems go to the [private report](SECURITY.md), never to a public iss
 
 ## Licensing
 
-The project is [MIT](LICENSE). By submitting a contribution you agree that it is licensed under the same terms (inbound equals outbound). There is no CLA and no sign-off line to add.
+The project is [AGPL-3.0-or-later](LICENSE). Outside contributions are not being accepted during the refactor.
 
 ## How decisions are made
 

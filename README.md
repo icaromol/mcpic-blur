@@ -219,4 +219,4 @@ New features need to fit the one-job scope above. Open an issue first if you're 
 
 ## License
 
-[MIT](LICENSE)
+[AGPL-3.0-or-later](LICENSE)

@@ -2,6 +2,7 @@
   "name": "blur-my-image",
   "version": "0.11.0",
   "private": true,
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "packageManager": "pnpm@12.18.0",
   "engines": {
