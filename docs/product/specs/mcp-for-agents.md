@@ -1,6 +1,6 @@
 # Spec outline: an MCP server for Blur My Image and its sister tools
 
-**Status: spec outline only. Nothing is implemented.** There is no MCP server or package to install, no domain for it and no release date. This page lists the questions the spec has to answer before anything is built.
+**Status: spec outline only.** There is no MCP server to install, no domain for it and no release date. The package already exports the tool definition for a local server (`@mcpic/blur/mcp`, see [node-engine.md](../../node-engine.md)). This page lists the questions the spec has to answer before anything is built.
 
 ## What this is
 

@@ -29,7 +29,7 @@ Import restrictions are set per folder in `biome.json`, so a violation fails `pn
 | `src/core/` | `vue`, `pixi.js`, `react`, `src/browser/`, `src/ui/`, `src/input/`, `src/export/` |
 | `src/browser/` | `vue`, `src/ui/`, `src/input/`, `src/export/` |
 | `src/input/`, `src/export/` | `vue`, `pixi.js`, `src/browser/`, `src/core/` (except `image-size`) |
-| `src/**` | Node built-ins (`node:*`) |
+| `src/**` except `src/mcp/` | Node built-ins (`node:*`) |
 | `server/**` | `src/**` |
 | `server/proxy/**` except `node-fetch.ts` | Node built-ins, `undici` |
 
@@ -59,7 +59,7 @@ The point: the engine is plain TypeScript with no DOM and PixiJS stays in `src/b
 
 ### Coverage
 
-`pnpm test:coverage` enforces thresholds on `src/core/**` and `server/proxy/**` only:
+`pnpm test:coverage` enforces thresholds on `src/core/**`, `src/mcp/**` and `server/proxy/**` only:
 
 | Lines | Functions | Statements | Branches |
 | --- | --- | --- | --- |

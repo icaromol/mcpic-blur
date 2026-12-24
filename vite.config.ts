@@ -47,7 +47,7 @@ export default defineConfig({
     include: ["src/**/*.test.ts", "server/**/*.test.ts", "*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/core/**", "server/proxy/**"],
+      include: ["src/core/**", "src/mcp/**", "server/proxy/**"],
       exclude: ["**/*.test.ts"],
       thresholds: { lines: 90, functions: 90, statements: 90, branches: 85 },
     },

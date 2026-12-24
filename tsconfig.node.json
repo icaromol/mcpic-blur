@@ -5,7 +5,14 @@
     "lib": ["ES2024", "DOM"],
     "types": ["node"],
     "noUncheckedIndexedAccess": true,
-    "noImplicitOverride": true
+    "noImplicitOverride": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["*.config.ts", "security-headers.ts", "*.test.ts", "e2e/**/*.ts"]
+  "include": [
+    "*.config.ts",
+    "security-headers.ts",
+    "*.test.ts",
+    "e2e/**/*.ts",
+    "src/mcp/**/*.test.ts"
+  ]
 }

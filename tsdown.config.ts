@@ -1,7 +1,7 @@
 import { toolBuild } from "@mcpic/config/tsdown";
 import { defineConfig } from "tsdown";
 
-// The engine as a package. The output is dist-core/ because dist/ holds the app.
+// The engine and the MCP tools as a package. The output is dist-core/ because dist/ holds the app.
 export default defineConfig({
   ...toolBuild,
   entry: [
@@ -13,8 +13,10 @@ export default defineConfig({
     "src/core/effect-params.ts",
     "src/core/intensity.ts",
     "src/core/image-size.ts",
+    "src/core/raster.ts",
+    "src/mcp/tools.ts",
   ],
-  root: "src/core",
+  root: "src",
   outDir: "dist-core",
-  tsconfig: "tsconfig.core.json",
+  unbundle: true,
 });

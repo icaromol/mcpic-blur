@@ -6,7 +6,8 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN v=$(node -p "require('./package.json').packageManager.slice(5)") && npm install --global --allow-scripts=pnpm "pnpm@$v"
-RUN pnpm install --frozen-lockfile
+# The only install script is our own prepare (husky, engine build), which needs the sources.
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY . .
 RUN pnpm build && pnpm build:server
 

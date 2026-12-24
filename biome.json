@@ -19,7 +19,7 @@
       }
     },
     {
-      "includes": ["src/**"],
+      "includes": ["src/**", "!src/mcp/**"],
       "linter": {
         "rules": {
           "correctness": {
@@ -48,6 +48,7 @@
                       "react/**",
                       "**/react/**",
                       "**/mcp/**",
+                      "@napi-rs/**",
                       "**/browser/**",
                       "**/ui/**",
                       "**/input/**",
