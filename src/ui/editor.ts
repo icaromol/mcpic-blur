@@ -1,13 +1,14 @@
 import { computed, reactive, ref, shallowRef, watch } from "vue";
-import type { EffectSettings } from "../engine/effect-catalog";
+import { loadRenderer, type Renderer } from "../browser/load-renderer";
+import type { EffectSettings } from "../core/effect-catalog";
 import {
   History,
   type Point,
   type Stroke,
   toOperations,
-} from "../engine/history";
-import { loadRenderer, type Renderer } from "../engine/load-renderer";
-import { speedStrength } from "../engine/pincel";
+} from "../core/history";
+import type { ImageSize } from "../core/image-size";
+import { speedStrength } from "../core/pincel";
 import { errorCode } from "../errors";
 import { downloadBlob, exportFileName } from "../export/download";
 import {
@@ -15,7 +16,6 @@ import {
   encodeImage,
   exportFormats,
 } from "../export/encode";
-import type { ImageSize } from "../image-size";
 import { decodeImage } from "../input/decode";
 import { fetchImage } from "../input/url";
 import {

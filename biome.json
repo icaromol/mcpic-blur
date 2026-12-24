@@ -1,47 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-  "vcs": {
-    "enabled": true,
-    "clientKind": "git",
-    "useIgnoreFile": true
-  },
-  "files": {
-    "ignoreUnknown": false,
-    "includes": ["**", "!**/*.md", "!.claude"]
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
-  },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "preset": "recommended",
-      "correctness": {
-        "noUndeclaredDependencies": "error"
-      },
-      "nursery": {
-        "noFloatingPromises": "error",
-        "noMisusedPromises": "error"
-      },
-      "performance": {
-        "noBarrelFile": "error",
-        "noReExportAll": "error"
-      },
-      "style": {
-        "noNonNullAssertion": "error",
-        "useFilenamingConvention": {
-          "level": "error",
-          "options": { "filenameCases": ["kebab-case"], "requireAscii": true }
-        }
-      },
-      "suspicious": {
-        "noExplicitAny": "error",
-        "noImportCycles": "error"
-      }
-    }
-  },
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": ["@mcpic/config/biome"],
   "overrides": [
     {
       "includes": ["**/*.vue"],
@@ -63,12 +22,48 @@
       "includes": ["src/**"],
       "linter": {
         "rules": {
-          "correctness": { "noNodejsModules": "error" }
+          "correctness": {
+            "noNodejsModules": "error"
+          }
         }
       }
     },
     {
-      "includes": ["src/engine/**"],
+      "includes": ["src/core/**", "!src/core/**/*.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "vue",
+                      "vue-i18n",
+                      "pixi.js",
+                      "pixi.js/**",
+                      "pixi-filters",
+                      "react",
+                      "react/**",
+                      "**/react/**",
+                      "**/mcp/**",
+                      "**/browser/**",
+                      "**/ui/**",
+                      "**/input/**",
+                      "**/export/**"
+                    ],
+                    "message": "The core is the engine: no DOM, no PixiJS, no UI."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/browser/**"],
       "linter": {
         "rules": {
           "style": {
@@ -78,7 +73,7 @@
                 "patterns": [
                   {
                     "group": ["vue", "**/ui/**", "**/input/**", "**/export/**"],
-                    "message": "The engine renders operations; it must not depend on the UI, input or export layers."
+                    "message": "The browser adapter renders operations; it must not depend on the UI, input or export layers."
                   }
                 ]
               }
@@ -102,7 +97,9 @@
                       "pixi.js",
                       "pixi.js/**",
                       "pixi-filters",
-                      "**/engine/**",
+                      "**/core/**",
+                      "!**/core/image-size",
+                      "**/browser/**",
                       "**/ui/**"
                     ],
                     "message": "Input and export are plain browser code: no Vue, no PixiJS, no engine."
@@ -129,8 +126,8 @@
                       "pixi.js/**",
                       "pixi-filters",
                       "@jsquash/**",
-                      "**/engine/effects",
-                      "**/engine/renderer"
+                      "**/browser/effects",
+                      "**/browser/renderer"
                     ],
                     "message": "The UI loads PixiJS lazily: use `import type` here and `await import()` for the renderer."
                   }
@@ -169,7 +166,9 @@
       ],
       "linter": {
         "rules": {
-          "correctness": { "noNodejsModules": "error" },
+          "correctness": {
+            "noNodejsModules": "error"
+          },
           "style": {
             "noRestrictedImports": {
               "level": "error",
@@ -194,7 +193,9 @@
       "includes": ["server/proxy/**"],
       "linter": {
         "rules": {
-          "suspicious": { "noConsole": "error" }
+          "suspicious": {
+            "noConsole": "error"
+          }
         }
       }
     },
@@ -202,24 +203,13 @@
       "includes": ["src/ui/landing.css"],
       "linter": {
         "rules": {
-          "style": { "noDescendingSpecificity": "off" }
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
         }
       }
     }
   ],
-  "javascript": {
-    "formatter": {
-      "quoteStyle": "double"
-    }
-  },
-  "assist": {
-    "enabled": true,
-    "actions": {
-      "source": {
-        "organizeImports": "on"
-      }
-    }
-  },
   "html": {
     "experimentalFullSupportEnabled": true
   }

@@ -3,6 +3,7 @@ node_modules/
 dist/
 dist-ssr/
 dist-server/
+dist-core/
 *.local
 
 # env

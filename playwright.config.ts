@@ -6,7 +6,10 @@ process.env.E2E_OUTPUT_DIR ||= `test-results/${randomUUID().slice(0, 8)}`;
 
 export default defineConfig({
   testDir: "e2e",
-  testIgnore: "hosted-analytics.spec.ts",
+  testMatch: "**/*.e2e.ts",
+  testIgnore: "hosted-analytics.e2e.ts",
+  // Parallel browsers have run the dev machine out of memory.
+  workers: 1,
   outputDir: process.env.E2E_OUTPUT_DIR,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
@@ -35,7 +38,7 @@ export default defineConfig({
     {
       name: "hosted",
       testIgnore: [],
-      testMatch: "hosted-analytics.spec.ts",
+      testMatch: "hosted-analytics.e2e.ts",
       use: {
         ...devices["Desktop Chrome"],
         baseURL: `http://localhost:${process.env.E2E_HOSTED_PORT}`,

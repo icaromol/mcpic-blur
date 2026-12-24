@@ -17,7 +17,7 @@ const mocks = vi.hoisted(() => ({
   },
 }));
 
-vi.mock("../engine/load-renderer", () => ({
+vi.mock("../browser/load-renderer", () => ({
   loadRenderer: async () => mocks.renderer,
 }));
 vi.mock("../input/decode", () => ({ decodeImage: mocks.decodeImage }));

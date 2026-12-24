@@ -82,7 +82,7 @@ In the PR description say what changed and why, link the issue, and tick the tem
 
 Only after the issue is `accepted`.
 
-1. Add one entry to `src/engine/effects.ts`: its id, its controls, and a function that builds the PixiJS filter from the intensity and the image size. Intensity is defined in source-image pixels, not screen pixels, so preview and export match.
+1. Add one entry to `src/browser/effects.ts`: its id, its controls, and a function that builds the PixiJS filter from the intensity and the image size. Intensity is defined in source-image pixels, not screen pixels, so preview and export match.
 2. Add its label (and its warning text, if it has one) to every file in `src/i18n/messages/`. Both `en` and `pt-BR` are required.
 3. Add a unit test next to the effect and, if it changes what the user sees, an end-to-end case.
 4. Put a before/after screenshot in the PR description, made from a public or synthetic image.

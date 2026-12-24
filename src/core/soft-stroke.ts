@@ -5,7 +5,7 @@ export interface GradientStop {
   alpha: number;
 }
 
-export const DAB_SPACING_RATIO = 1 / 4;
+export const DAB_SPACING_RATIO: number = 1 / 4;
 export const GRADIENT_STEPS = 64;
 
 export function clampSoftness(softness: number): number {
@@ -57,7 +57,7 @@ export function alphaAt(softness: number, radiusFraction: number): number {
 
 export function gradientProfile(
   softness: number,
-  steps = GRADIENT_STEPS,
+  steps: number = GRADIENT_STEPS,
 ): GradientStop[] {
   const count = Math.max(1, Math.floor(steps));
   const stops: GradientStop[] = [];

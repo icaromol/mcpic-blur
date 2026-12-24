@@ -1,13 +1,13 @@
 import { BlurFilter, type Filter } from "pixi.js";
 import { PixelateFilter } from "pixi-filters";
-import type { ImageSize } from "../image-size";
-import type { EffectId, EffectSettings } from "./effect-catalog";
+import type { EffectId, EffectSettings } from "../core/effect-catalog";
 import {
   gaussianRadius,
   motionKernelSize,
   motionVelocity,
   pixelateBlockSize,
-} from "./effect-params";
+} from "../core/effect-params";
+import type { ImageSize } from "../core/image-size";
 import { EdgeClampedMotionBlurFilter } from "./motion-blur-filter";
 
 // WebGL filters for each effect. The numbers they use come from effect-params.ts, which is

@@ -1,9 +1,46 @@
 {
-  "name": "blur-my-image",
+  "name": "@mcpic/blur",
   "version": "0.11.0",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist-core/history.d.ts",
+      "default": "./dist-core/history.js"
+    },
+    "./brush-geometry": {
+      "types": "./dist-core/brush-geometry.d.ts",
+      "default": "./dist-core/brush-geometry.js"
+    },
+    "./pincel": {
+      "types": "./dist-core/pincel.d.ts",
+      "default": "./dist-core/pincel.js"
+    },
+    "./soft-stroke": {
+      "types": "./dist-core/soft-stroke.d.ts",
+      "default": "./dist-core/soft-stroke.js"
+    },
+    "./effect-catalog": {
+      "types": "./dist-core/effect-catalog.d.ts",
+      "default": "./dist-core/effect-catalog.js"
+    },
+    "./effect-params": {
+      "types": "./dist-core/effect-params.d.ts",
+      "default": "./dist-core/effect-params.js"
+    },
+    "./intensity": {
+      "types": "./dist-core/intensity.d.ts",
+      "default": "./dist-core/intensity.js"
+    },
+    "./image-size": {
+      "types": "./dist-core/image-size.d.ts",
+      "default": "./dist-core/image-size.js"
+    }
+  },
+  "files": [
+    "dist-core"
+  ],
   "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": ">=26"
@@ -12,46 +49,50 @@
     "dev": "vite",
     "glyphs": "node brand/scripts/build-glyphs.mjs",
     "glyphs:check": "node brand/scripts/build-glyphs.mjs --check",
-    "check": "node brand/scripts/build-glyphs.mjs --check && biome check --error-on-warnings . && vue-tsc --build",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "check": "node brand/scripts/build-glyphs.mjs --check && biome check --error-on-warnings . && node node_modules/typescript7/bin/tsc -p tsconfig.core.json && vue-tsc --build",
+    "test": "vitest run --root .",
+    "test:coverage": "vitest run --root . --coverage",
     "test:e2e": "playwright test --project=chromium --project=hosted",
     "test:e2e:all": "playwright test",
     "build": "vite build",
     "build:server": "vite build -c vite.server.config.ts",
     "preview": "vite preview",
     "size": "size-limit",
-    "prepare": "husky"
+    "prepare": "husky",
+    "build:core": "tsdown"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.11",
-    "@jsquash/webp": "^1.5.0",
-    "hono": "^4.13.23",
-    "ipaddr.js": "^2.5.0",
-    "pixi-filters": "^6.1.5",
-    "pixi.js": "^8.23.0",
-    "undici": "^8.14.0",
-    "vue": "^3.5.46",
-    "vue-i18n": "^11.4.24"
+    "@hono/node-server": "2.1.11",
+    "@jsquash/webp": "1.5.0",
+    "hono": "4.13.23",
+    "ipaddr.js": "2.5.0",
+    "pixi-filters": "6.1.5",
+    "pixi.js": "8.23.0",
+    "undici": "8.14.0",
+    "vue": "3.5.46",
+    "vue-i18n": "11.4.24"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@biomejs/biome": "^2.6.9",
-    "@intlify/unplugin-vue-i18n": "^11.2.8",
-    "@playwright/test": "^1.65.1",
-    "@size-limit/file": "^14.3.0",
-    "@types/node": "^26.6.11",
-    "@vercel/analytics": "^2.0.1",
-    "@vitejs/plugin-vue": "^6.0.11",
-    "@vitest/coverage-v8": "^5.1.2",
-    "@vue/tsconfig": "^0.9.1",
-    "husky": "^9.1.7",
-    "size-limit": "^14.3.0",
-    "spdx-expression-parse": "^5.0.0",
-    "typescript": "^6.0.3",
-    "vite": "^8.4.0",
-    "vitest": "^5.1.2",
-    "vue-tsc": "^3.3.14"
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@intlify/unplugin-vue-i18n": "11.2.8",
+    "@mcpic/config": "github:icaromol/mcpic-kit#1910e8a0695f56e4a6f92b61cc02f80a25252b85&path:/packages/config",
+    "@playwright/test": "1.66.0",
+    "@size-limit/file": "14.3.0",
+    "@types/node": "26.6.12",
+    "@vercel/analytics": "2.0.1",
+    "@vitejs/plugin-vue": "6.0.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vue/tsconfig": "0.9.1",
+    "husky": "9.1.7",
+    "size-limit": "14.3.0",
+    "spdx-expression-parse": "5.0.0",
+    "tsdown": "0.23.10",
+    "typescript": "6.0.3",
+    "typescript7": "npm:typescript@7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "vue-tsc": "3.3.14"
   },
   "size-limit": [
     {

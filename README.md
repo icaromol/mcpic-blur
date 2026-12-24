@@ -106,7 +106,7 @@ input (file / drop / paste / URL)
 
 This is the same model Photoshop uses for a Smart Filter with a layer mask, and it keeps brush strokes from compounding: painting over the same spot twice with intensity 40 gives intensity 40, not 80.
 
-**GPU rendering.** Effects run as WebGL fragment shaders through [PixiJS](https://pixijs.com/) v8 and [pixi-filters](https://github.com/pixijs/filters). PixiJS provides the gaussian blur; pixi-filters provides Pixelate. Motion extends the pixi-filters motion blur filter (`EdgeClampedMotionBlurFilter` in `src/engine/motion-blur-filter.ts`) and swaps its shader for a copy that clamps samples to the image edge, so streaks repeat the edge pixels instead of fading to transparent. pixi-filters also has Radial, Zoom, Tilt-Shift and Kawase blur, which covers most of the backlog without writing shaders from scratch. While you paint, the blurred version for the current setting is already rendered, so a stroke only updates a mask texture.
+**GPU rendering.** Effects run as WebGL fragment shaders through [PixiJS](https://pixijs.com/) v8 and [pixi-filters](https://github.com/pixijs/filters). PixiJS provides the gaussian blur; pixi-filters provides Pixelate. Motion extends the pixi-filters motion blur filter (`EdgeClampedMotionBlurFilter` in `src/browser/motion-blur-filter.ts`) and swaps its shader for a copy that clamps samples to the image edge, so streaks repeat the edge pixels instead of fading to transparent. pixi-filters also has Radial, Zoom, Tilt-Shift and Kawase blur, which covers most of the backlog without writing shaders from scratch. While you paint, the blurred version for the current setting is already rendered, so a stroke only updates a mask texture.
 
 **Preview equals export.** The blur size is defined in source-image pixels, never screen pixels, and the export renders the same operation list at the loaded image's resolution. What you see zoomed out is what you get in the file.
 
@@ -153,8 +153,9 @@ pnpm install
 pnpm dev            # dev server at http://localhost:5173
 pnpm check          # Biome (warnings fail) and type check
 pnpm test           # unit tests
-pnpm test:coverage  # unit tests with coverage thresholds for src/engine and server/proxy
+pnpm test:coverage  # unit tests with coverage thresholds for src/core and server/proxy
 pnpm build          # production build in dist/, with third-party licenses in dist/licenses.md
+pnpm build:core     # the engine package in dist-core/
 pnpm size           # bundle size budgets (run after build)
 pnpm test:e2e       # Playwright on Chromium, against the production build under the real CSP
 pnpm test:e2e:all   # Playwright on Chromium, Firefox and WebKit
@@ -173,11 +174,11 @@ docker run -p 3000:3000 blur-my-image   # static site + proxy at http://localhos
 
 ### Project layout
 
-The folder tree and the import rules between folders are in [docs/quality.md](docs/quality.md#project-layout). In short: `src/` is the browser app (`input/`, `engine/`, `export/`, `ui/`, `i18n/`), `server/` and `api/` are the URL proxy, and `security-headers.ts` holds the page's security headers for every host.
+The folder tree and the import rules between folders are in [docs/quality.md](docs/quality.md#project-layout). In short: `src/core/` is the engine, published as `@mcpic/blur` (`pnpm build:core`, output in `dist-core/`), the rest of `src/` is the browser app (`input/`, `browser/`, `export/`, `ui/`, `i18n/`), `server/` and `api/` are the URL proxy, and `security-headers.ts` holds the page's security headers for every host.
 
 The frontend reads the proxy location from `VITE_PROXY_URL` (default `/api/image`), so static hosting and the proxy can be split across platforms.
 
-Adding an effect means adding its id and controls to `src/engine/effect-catalog.ts`, the function that builds its PixiJS filter to `src/engine/effects.ts` (numbers such as radius or block size go in `src/engine/effect-params.ts`, which is unit tested), and its label in each file under `src/i18n/messages/`. The catalog stays free of PixiJS so the UI can read it without loading the renderer. Nothing else should need to change.
+Adding an effect means adding its id and controls to `src/core/effect-catalog.ts`, the function that builds its PixiJS filter to `src/browser/effects.ts` (numbers such as radius or block size go in `src/core/effect-params.ts`, which is unit tested), and its label in each file under `src/i18n/messages/`. The catalog stays free of PixiJS so the UI can read it without loading the renderer. Nothing else should need to change.
 
 ## Backlog
 

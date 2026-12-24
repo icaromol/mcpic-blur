@@ -1,5 +1,5 @@
-import type { ImageSize } from "../image-size";
 import type { EffectSettings } from "./effect-catalog";
+import type { ImageSize } from "./image-size";
 import { scaledLength } from "./intensity";
 
 // Fraction of the image's shorter side reached at intensity 100.

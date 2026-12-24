@@ -1,13 +1,15 @@
 // What the UI needs to know about each effect, without loading PixiJS. The filters that
-// render them live in effects.ts, keyed by the same ids.
+// render them live in ../browser/effects.ts, keyed by the same ids.
 
-export const effectCatalog = {
+export type EffectId = "gaussian" | "pixelate" | "motion";
+
+export const effectCatalog: Readonly<
+  Record<EffectId, { readonly hasAngle: boolean }>
+> = {
   gaussian: { hasAngle: false },
   pixelate: { hasAngle: false },
   motion: { hasAngle: true },
-} as const satisfies Record<string, { hasAngle: boolean }>;
-
-export type EffectId = keyof typeof effectCatalog;
+};
 
 export const effectIds = Object.keys(effectCatalog) as EffectId[];
 

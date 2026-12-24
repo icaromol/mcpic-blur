@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import proxySource from "../../server/proxy/app.ts?raw";
-import { effectIds } from "../engine/effect-catalog";
+import { effectIds } from "../core/effect-catalog";
 import { errorKey } from "./index";
 import { localeIds } from "./locales";
 

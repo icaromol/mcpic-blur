@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { type EffectId, effectCatalog } from "../engine/effect-catalog";
+import { type EffectId, effectCatalog } from "../core/effect-catalog";
 import { useTranslation } from "../i18n";
 import { angle as angleIcon } from "./icons";
 import SliderCard from "./SliderCard.vue";

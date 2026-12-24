@@ -20,12 +20,17 @@ function listLicenses(scopeFlags) {
   return JSON.parse(result.stdout);
 }
 
+// Our own build configuration, AGPL like this repository; it is never shipped.
+const FIRST_PARTY = "@mcpic/config@";
+
 const prodLicenses = listLicenses(["--prod"]);
 const allLicenses = listLicenses([]);
 
 const failures = [
   ...violations(prodLicenses, PROD_ALLOWED).map((v) => `prod: ${v}`),
-  ...violations(allLicenses, DEV_ALLOWED).map((v) => `any:  ${v}`),
+  ...violations(allLicenses, DEV_ALLOWED)
+    .filter((v) => !v.startsWith(FIRST_PARTY))
+    .map((v) => `any:  ${v}`),
 ];
 
 if (failures.length > 0) {

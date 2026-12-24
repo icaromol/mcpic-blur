@@ -1,4 +1,4 @@
-import type { ImageSize } from "../image-size";
+import type { ImageSize } from "./image-size";
 
 export const MIN_INTENSITY = 1;
 export const MAX_INTENSITY = 100;

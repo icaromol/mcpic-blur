@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { MAX_INTENSITY, MIN_INTENSITY } from "../engine/intensity";
+import { MAX_INTENSITY, MIN_INTENSITY } from "../core/intensity";
 import { useTranslation } from "../i18n";
 import type { Applicator } from "./editor";
 import { intensity as intensityIcon } from "./icons";

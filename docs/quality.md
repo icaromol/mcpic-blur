@@ -4,7 +4,7 @@ What a change has to meet before it merges. CI enforces most of it; the rest is 
 
 ## TypeScript
 
-- Strict mode everywhere, in three projects: app (DOM), server (Node) and configs plus e2e. `pnpm check` runs `vue-tsc --build` over all three.
+- Strict mode everywhere, in four projects: engine (no DOM, no Node types), app (DOM), server (Node) and configs plus e2e. `pnpm check` type-checks the engine with TypeScript 7 and then runs `vue-tsc --build` over all four.
 - Every project also sets `noUncheckedIndexedAccess` and `noImplicitOverride`.
 - No `any`, no non-null assertions (`!`). Narrow the type or handle the missing value.
 - `import type` for type-only imports (`verbatimModuleSyntax`).
@@ -17,6 +17,7 @@ One tool for lint, format and import order. `pnpm check` runs it with `--error-o
 - On top of it: `noExplicitAny`, `noNonNullAssertion`, `noFloatingPromises`, `noMisusedPromises`, `noUndeclaredDependencies`, `noImportCycles`, no barrel files (import from the module that defines the thing).
 - `noConsole` in `server/proxy/**`. The proxy logs nothing, which is a privacy promise.
 - File names: kebab-case for `.ts`, PascalCase for `.vue`.
+- The base rules come from `@mcpic/config/biome`; `biome.json` holds what is this repository's own.
 - Markdown and `.claude/` are not checked by Biome.
 
 ## Folder boundaries
@@ -25,20 +26,21 @@ Import restrictions are set per folder in `biome.json`, so a violation fails `pn
 
 | Folder | May not import |
 | --- | --- |
-| `src/engine/` | `vue`, `src/ui/`, `src/input/`, `src/export/` |
-| `src/input/`, `src/export/` | `vue`, `pixi.js`, `src/engine/` |
+| `src/core/` | `vue`, `pixi.js`, `react`, `src/browser/`, `src/ui/`, `src/input/`, `src/export/` |
+| `src/browser/` | `vue`, `src/ui/`, `src/input/`, `src/export/` |
+| `src/input/`, `src/export/` | `vue`, `pixi.js`, `src/browser/`, `src/core/` (except `image-size`) |
 | `src/**` | Node built-ins (`node:*`) |
 | `server/**` | `src/**` |
 | `server/proxy/**` except `node-fetch.ts` | Node built-ins, `undici` |
 
-The point: the engine is plain TypeScript around PixiJS, the UI never reaches into rendering details, and `server/proxy/app.ts` stays on web-standard APIs so it runs on Vercel, Cloudflare and Node. Node-only code lives in `server/proxy/node-fetch.ts` and is injected by the entry files.
+The point: the engine is plain TypeScript with no DOM and PixiJS stays in `src/browser/`, the UI never reaches into rendering details, and `server/proxy/app.ts` stays on web-standard APIs so it runs on Vercel, Cloudflare and Node. Node-only code lives in `server/proxy/node-fetch.ts` and is injected by the entry files.
 
 ## Tests
 
 | Layer | Tool | Required for |
 | --- | --- | --- |
 | Unit | Vitest | Engine math, history and undo, brush geometry, input decisions, export mapping, every branch of the proxy |
-| End to end | Playwright | The four load methods (picker, drop, paste, URL), the CORS to proxy fallback, the four export formats, the Safari WebP fallback, accessibility checks |
+| End to end | Playwright, one worker | The four load methods (picker, drop, paste, URL), the CORS to proxy fallback, the four export formats, the Safari WebP fallback, accessibility checks |
 
 - Remote URLs in e2e are mocked with `page.route`. The proxy refuses `localhost` by design, so a real URL test would test the network instead of the app.
 - The Safari WebP fallback is exercised by stubbing `toBlob`.
@@ -57,19 +59,19 @@ The point: the engine is plain TypeScript around PixiJS, the UI never reaches in
 
 ### Coverage
 
-`pnpm test:coverage` enforces thresholds on `src/engine/**` and `server/proxy/**` only:
+`pnpm test:coverage` enforces thresholds on `src/core/**` and `server/proxy/**` only:
 
 | Lines | Functions | Statements | Branches |
 | --- | --- | --- | --- |
 | 90% | 90% | 90% | 85% |
 
-WebGL-only files are excluded because they cannot run in the unit environment; Playwright covers them. There is no global threshold, since a project-wide number rewards testing easy code.
+The WebGL code in `src/browser/` is outside coverage because it cannot run in the unit environment; Playwright covers it. There is no global threshold, since a project-wide number rewards testing easy code.
 
 ## Accessibility
 
 Target: WCAG 2.2 AA.
 
-- `e2e/a11y.spec.ts` runs axe-core with the `wcag22aa` tag against the loaded and the empty states. Zero violations.
+- `e2e/a11y.e2e.ts` runs axe-core with the `wcag22aa` tag against the loaded and the empty states. Zero violations.
 - **Single-key shortcuts (`B`, `E`, `[`, `]`) work only while the image canvas has focus** (WCAG 2.1.4). `Ctrl/Cmd` shortcuts can stay global.
 - A click without a drag paints one dab, so painting never requires dragging (WCAG 2.5.7).
 - Every control is reachable and operable by keyboard, has a visible focus state and an accessible name. Names come from the i18n messages, in every language.
@@ -88,7 +90,7 @@ The first budget (35 kB) was measured before i18n existed. Vue's runtime is abou
 
 How the budget stays reachable:
 
-- The UI loads the renderer with `await import("../engine/renderer")` and `import type` for types, so PixiJS is not in the initial bundle.
+- The UI loads the renderer with `await import("../browser/renderer")` and `import type` for types, so PixiJS is not in the initial bundle.
 - UI code does not statically import `effects.ts`, which pulls PixiJS in.
 - `@jsquash/webp` is loaded only through `import()`, only where native WebP encoding is missing.
 - The i18n message files are compiled at build time (`@intlify/unplugin-vue-i18n`), so vue-i18n's message compiler is not shipped.
@@ -128,7 +130,7 @@ A change is done when:
 1. `pnpm check`, `pnpm test:coverage`, `pnpm build`, `pnpm build:server` and `pnpm size` pass locally, and `pnpm test:e2e` passes if it touches loading, painting or export.
 2. New behavior has tests at the layer listed above; a bug fix has a regression test.
 3. No new dependency without an accepted issue. A new dependency has a license on the allowlist (`node scripts/check-licenses.mjs`), no `pnpm audit` finding at high severity, and is not reachable from the initial bundle unless it has to be.
-4. No analytics, tracking or cookies in any build but the hosted production one; no analytics touches image data, and no network request carries image data, in any build (`node scripts/check-dist.mjs` checks the default build; `e2e/hosted-analytics.spec.ts` checks the hosted build).
+4. No analytics, tracking or cookies in any build but the hosted production one; no analytics touches image data, and no network request carries image data, in any build (`node scripts/check-dist.mjs` checks the default build; `e2e/hosted-analytics.e2e.ts` checks the hosted build).
 5. User-facing text exists in both languages.
 6. README and `docs/` are updated if behavior, shortcuts, privacy or the proxy changed.
 7. The PR title follows Conventional Commits and the PR does one thing.
@@ -159,16 +161,19 @@ Workflows have read-only permissions, pin every action to a full commit SHA and 
 src/
   main.ts               entry: i18n, app mount
   errors.ts             coded errors the UI turns into messages
-  image-size.ts         image dimension type shared by input, engine and ui
   input/                file picker, drag and drop, paste, URL loader, decoding
-  engine/
-    effect-catalog.ts   effect ids and controls, no PixiJS, read by the UI
-    effect-params.ts    effect parameter math (radius, block size), unit tested
+  core/                 the engine (@mcpic/blur): no DOM, runs in Node and the browser
+    history.ts          operation list, undo and redo
+    brush-geometry.ts   pointer to image coordinates and brush size
+    pincel.ts           speed and taper of the Pincel brush
+    soft-stroke.ts      dab positions and soft edge profile
+    effect-catalog.ts   effect ids and controls, read by the UI
+    effect-params.ts    effect parameter math (radius, block size)
+    intensity.ts        intensity in source-image pixels
+    image-size.ts       image dimension type
+  browser/              WebGL adapter
     effects.ts          builds each effect's PixiJS filter
     motion-blur-filter.ts  custom motion blur filter
-    brush-geometry.ts   brush dab and stroke geometry
-    history.ts          operation list, undo and redo
-    intensity.ts        intensity in source-image pixels
     load-renderer.ts    lazy import of the renderer chunk
     renderer.ts         PixiJS renderer, loaded on demand with pixi.js/unsafe-eval
   export/               format encoders and download
@@ -185,7 +190,7 @@ server/
     node.ts             static site and proxy in one process, used by Docker
 api/
   image.ts              Vercel entry, wraps server/proxy/app.ts
-e2e/                    Playwright specs and helpers
+e2e/                    Playwright tests (*.e2e.ts) and helpers
 scripts/
   check-licenses.mjs    dependency license allowlist
   check-dist.mjs        fails if the default build contains analytics or tracking

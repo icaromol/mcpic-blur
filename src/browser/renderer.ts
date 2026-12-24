@@ -11,9 +11,8 @@ import {
   Texture,
   type WebGLRenderer,
 } from "pixi.js";
-import type { ImageSize } from "../image-size";
-import { effectFilters } from "./effects";
-import type { Operation, Stroke } from "./history";
+import type { Operation, Stroke } from "../core/history";
+import type { ImageSize } from "../core/image-size";
 import {
   PINCEL_SOFTNESS,
   type PincelDab,
@@ -21,8 +20,13 @@ import {
   pincelDabsSplit,
   pincelLength,
   pincelStableLength,
-} from "./pincel";
-import { clampSoftness, dabPositions, gradientProfile } from "./soft-stroke";
+} from "../core/pincel";
+import {
+  clampSoftness,
+  dabPositions,
+  gradientProfile,
+} from "../core/soft-stroke";
+import { effectFilters } from "./effects";
 
 interface Targets {
   // Input of the operation being edited.

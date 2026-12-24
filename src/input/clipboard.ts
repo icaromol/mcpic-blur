@@ -1,8 +1,7 @@
 import { parseImageUrl } from "./url";
 
 export type ClipboardInput =
-  | { kind: "file"; file: File }
-  | { kind: "url"; url: URL };
+  { kind: "file"; file: File } | { kind: "url"; url: URL };
 
 type ClipboardData = Pick<DataTransfer, "files" | "getData">;
 

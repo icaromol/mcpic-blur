@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { type EffectId, effectIds } from "../engine/effect-catalog";
+import { type EffectId, effectIds } from "../core/effect-catalog";
 import { useTranslation } from "../i18n";
 import AppIcon from "./AppIcon.vue";
 import type { Tool } from "./editor";

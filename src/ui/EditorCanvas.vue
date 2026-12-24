@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
-import { toImagePoint } from "../engine/brush-geometry";
-import type { Point } from "../engine/history";
+import { toImagePoint } from "../core/brush-geometry";
+import type { Point } from "../core/history";
+import type { ImageSize } from "../core/image-size";
 import { useTranslation } from "../i18n";
-import type { ImageSize } from "../image-size";
 import { type CanvasCommand, canvasCommandFor } from "./shortcuts";
 
 const props = defineProps<{

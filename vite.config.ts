@@ -47,15 +47,8 @@ export default defineConfig({
     include: ["src/**/*.test.ts", "server/**/*.test.ts", "*.test.ts"],
     coverage: {
       provider: "v8",
-      include: ["src/engine/**", "server/proxy/**"],
-      // WebGL code (and the lazy import that loads it) can't run under Node; e2e covers it.
-      exclude: [
-        "**/*.test.ts",
-        "src/engine/renderer.ts",
-        "src/engine/effects.ts",
-        "src/engine/motion-blur-filter.ts",
-        "src/engine/load-renderer.ts",
-      ],
+      include: ["src/core/**", "server/proxy/**"],
+      exclude: ["**/*.test.ts"],
       thresholds: { lines: 90, functions: 90, statements: 90, branches: 85 },
     },
   },
