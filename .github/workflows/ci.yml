@@ -92,7 +92,7 @@ jobs:
           else
             echo "docker=false" >> "$GITHUB_OUTPUT"
           fi
-          if grep -qvE '^(docs/|marketing/|brand/|\.claude/|LICENSE$)|\.md$' <<<"$files"; then
+          if grep -qvE '^(docs/|marketing/|brand/|LICENSE$)|\.md$' <<<"$files"; then
             echo "browsers=true" >> "$GITHUB_OUTPUT"
           else
             echo "browsers=false" >> "$GITHUB_OUTPUT"

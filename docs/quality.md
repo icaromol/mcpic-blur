@@ -18,7 +18,7 @@ One tool for lint, format and import order. `pnpm check` runs it with `--error-o
 - `noConsole` in `server/proxy/**`. The proxy logs nothing, which is a privacy promise.
 - File names: kebab-case for `.ts`, PascalCase for `.vue`.
 - The base rules come from `@mcpic/config/biome`; `biome.json` holds what is this repository's own.
-- Markdown and `.claude/` are not checked by Biome.
+- Markdown is not checked by Biome.
 
 ## Folder boundaries
 
@@ -109,7 +109,7 @@ The latest two versions of Chrome, Edge, Firefox and Safari, plus iOS Safari and
 | A PR that changes the `Dockerfile`, `.dockerignore`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `server/**` or `security-headers.ts` | The Docker build with a smoke test too |
 | By hand, before a release | Real Safari (macOS and iOS), and Firefox's default WebP/AVIF download |
 
-A PR counts as documentation-only when every changed file is under `docs/`, `marketing/`, `brand/` or `.claude/`, ends in `.md`, or is `LICENSE`. Every other change, including `src/`, `e2e/`, `package.json`, `pnpm-lock.yaml` and the workflows, runs the Firefox and WebKit job.
+A PR counts as documentation-only when every changed file is under `docs/`, `marketing/` or `brand/`, ends in `.md`, or is `LICENSE`. Every other change, including `src/`, `e2e/`, `package.json`, `pnpm-lock.yaml` and the workflows, runs the Firefox and WebKit job.
 
 In Firefox the e2e turns off the internal viewer for WebP and AVIF (`browser.download.viewableInternally.enabledTypes = ""` in `playwright.config.ts`), so downloads fire a download event. That means Firefox's default behaviour when downloading a WebP is not covered and is checked by hand before a release.
 
@@ -199,7 +199,6 @@ docs/
   hosting.md            where it runs, costs, how to move
   research.md           competitor and technique research
   product/              backlog, status, decisions, feature specs
-  marketing/            audience, channels
 .github/
   workflows/            ci.yml, security.yml, release-please.yml
   dependabot.yml

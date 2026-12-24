@@ -54,7 +54,7 @@ Sources
 
 Could not verify
 - "If a tool edits the pixels in place, the second pass blurs the output of the first" is my reasoning from the README's "keeps brush strokes from compounding". The README doesn't state it. I worded it as a conditional and didn't name any editor.
-- The README names no downside of the operation list. channels.md asks for the trade-off to be spelled out on LinkedIn. I wrote the one consequence the README states (export must re-render the list, so the blur size is in source pixels) and did not invent a cost. If Ícaro has a real one (for example, render time on many operations), add it.
+- The README names no downside of the operation list. The channel plan asks for the trade-off to be spelled out on LinkedIn. I wrote the one consequence the README states (export must re-render the list, so the blur size is in source pixels) and did not invent a cost. If Ícaro has a real one (for example, render time on many operations), add it.
 - Photoshop comparison is the README's own claim, softened. Remove it if you want every line to link to a source.
 - Hashtag #WebGL dropped (the post doesn't mention WebGL and the notes exclude GPU topics). Only #webdev is left on Mastodon.
 

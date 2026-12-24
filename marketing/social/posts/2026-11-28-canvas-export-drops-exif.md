@@ -56,5 +56,5 @@ Alternatives (pick one of each)
 - Closing ask, optional, none by default. A: "If you teach people to strip metadata before sharing photos, I'd like to know what you tell them to check." Reason: aimed at A1, the safety trainers. B: "Tell me which metadata I've forgotten." Reason: invites correction, but could read as fishing.
 
 Not claimed
-- "Anonymous", "secure" or any claim that EXIF removal protects a person in the photo. audience.md bans those words and the post says what's left in the pixels.
+- "Anonymous", "secure" or any claim that EXIF removal protects a person in the photo. The audience notes ban those words and the post says what's left in the pixels.
 - "Never uploaded". The README has an exception (loading by URL through a proxy), and this post is about metadata, not upload.

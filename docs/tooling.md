@@ -6,7 +6,7 @@ What Claude Code can reach from this project, what each connection is for and wh
 
 | Server | Where it's declared | Used for | Guardrail |
 | --- | --- | --- | --- |
-| **Buffer** (`https://mcp.buffer.com/mcp`, HTTP) | `.mcp.json` | The `social-publisher` agent creates social posts as drafts and lists what's waiting for approval | `.claude/hooks/buffer-draft-only.mjs` blocks `create_post` and `edit_post` unless `saveToDraft` is true and the mode isn't `shareNow` or `shareNext`. Nothing publishes without Ícaro approving it in Buffer. |
+| **Buffer** (`https://mcp.buffer.com/mcp`, HTTP) | `.mcp.json` | Creating social posts as drafts and listing what's waiting for approval | Nothing in this repository enforces drafts only. Nothing may publish without Ícaro's approval. |
 
 ## Account-level (not in the repo)
 

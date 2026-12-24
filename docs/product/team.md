@@ -11,10 +11,10 @@ Each lane has owned paths, and no two lanes write the same file at the same time
 | **ui** | Backlog items in E2 (input), E3 (effects, editing), E4 (export), E5 (i18n), plus BMI-061 and BMI-068 | `src/**`, `e2e/` feature specs for the above | Dev UI | sonnet |
 | **server** | BMI-062 to BMI-065, BMI-014 follow-ups | `server/**`, `api/**`, `Dockerfile`, `.dockerignore`, `vercel.json`, `security-headers.ts` and its test | Dev Server | sonnet |
 | **quality** | BMI-060, BMI-066, BMI-067, BMI-069 and the CI items | Config and tooling (`biome.json`, `tsconfig*.json`, `scripts/`, `.github/workflows/`), cross-cutting e2e (`a11y`, `privacy`, `exif`), `docs/quality.md`, `docs/hosting.md`, `README.md` | Dev Quality | sonnet |
-| **marketing** | `docs/marketing/plans/` and `/marketing` requests | `docs/marketing/**`, `marketing/**`, `brand/**` | Estrategista de marketing, Estrategista de canais, SEO, Copywriter, Designer, Lançamento e comunidade, Publicador social, routed as in `.claude/skills/marketing/SKILL.md` | opus for the strategists, Copywriter and Designer; sonnet for the others |
+| **marketing** | Marketing requests | `marketing/**`, `brand/**` | Estrategista de marketing, Estrategista de canais, SEO, Copywriter, Designer, Lançamento e comunidade, Publicador social | opus for the strategists, Copywriter and Designer; sonnet for the others |
 | **reviewer** | Every finished item from the other lanes, before it goes to Git | Nothing (read-only) | Revisor | opus |
 
-Marketing never publishes. The most it produces is Buffer drafts that Ícaro approves, and it follows the privacy and "no open source claim until public" rules in its skill.
+Marketing never publishes. The most it produces is Buffer drafts that Ícaro approves, and it follows the privacy and "no open source claim until public" rules.
 
 ## Shared-file lock
 

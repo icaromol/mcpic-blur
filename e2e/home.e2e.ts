@@ -7,7 +7,7 @@ const TITLE = "Blur or Pixelate an Image Online, Free | Blur My Image";
 const H1 = "Blur or pixelate part of an image, in your browser";
 const REPO = "https://github.com/icaromol/blur-my-image-online-and-free";
 
-// Sentences of Ícaro's mockup that claims-check.md forbids on the page.
+// Sentences of Ícaro's mockup that the copy rules forbid on the page.
 const FORBIDDEN = [
   "forever",
   "No limits",

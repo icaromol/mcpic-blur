@@ -1,6 +1,6 @@
 # Home page: design direction
 
-For BMI-097 (PR #27). Keeps the palette in `tokens.css`, the system font stack and the logo. Changes the spacing, the layout of every section and the visual identity. The copy is the approved copy in `docs/marketing/landing/home.md`, word for word.
+For BMI-097 (PR #27). Keeps the palette in `tokens.css`, the system font stack and the logo. Changes the spacing, the layout of every section and the visual identity. The copy is the approved copy, word for word.
 
 Renders of this direction (390, 820 and 1366 px wide, light, plus the first screen in dark) and the static prototype they come from are in `.local/home-review/2026-11-24/`: `proposal-*.png`, `proposal/index.html`, `proposal/landing.css`. The prototype's CSS is written to be ported to `src/ui/landing.css`.
 
