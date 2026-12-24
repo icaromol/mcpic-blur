@@ -16,3 +16,21 @@ test("every module of the package loads in Node without a DOM", async () => {
     await expect(load()).resolves.toBeDefined();
   }
 });
+
+test("the package is ready to be published as public", () => {
+  expect("private" in manifest).toBe(false);
+  expect(manifest.publishConfig).toEqual({ access: "public" });
+  expect(manifest.license).toBe("AGPL-3.0-or-later");
+  expect(manifest.repository.url).toContain("icaromol/mcpic-blur");
+});
+
+test("packing builds the engine and ships only it and the notices", () => {
+  expect(manifest.scripts.prepack).toBe("tsdown");
+  expect(manifest.files).toEqual(["dist-core", "NOTICE"]);
+});
+
+test("a consumer never has to fetch a Git dependency", () => {
+  for (const spec of Object.values(manifest.dependencies)) {
+    expect(spec).not.toMatch(/git|https?:|file:|workspace:/);
+  }
+});

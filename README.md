@@ -143,6 +143,25 @@ This is the same model Photoshop uses for a Smart Filter with a layer mask, and 
 
 Canvas 2D's `ctx.filter = 'blur()'` was considered and rejected: it only provides gaussian blur, and caniuse lists Safari on iOS as unsupported through 26.5, so it would need a second code path anyway.
 
+## Use the engine from npm
+
+The effects also run without a browser, as `@mcpic/blur`. It needs Node.js 26.
+
+```bash
+npm install @mcpic/blur
+```
+
+`@mcpic/blur/mcp` exports `tools`, the MCP tool definitions. They have no MCP SDK dependency, so register them in your own server or call one directly:
+
+```js
+import { tools } from "@mcpic/blur/mcp";
+
+const [blurApply] = tools;
+const result = await blurApply.run({ path: "/absolute/path/shot.png", effect: "pixelate" });
+```
+
+This writes `shot-blurred.png` next to the image. The arguments, limits and differences from the web app are in [docs/node-engine.md](docs/node-engine.md). Blur and pixelation are [not redaction](#blur-is-not-redaction).
+
 ## Development
 
 Requires Node.js 26 and pnpm.
