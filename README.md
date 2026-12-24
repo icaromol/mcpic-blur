@@ -86,10 +86,9 @@ Shortcuts follow Photoshop's defaults where one exists.
 ## Privacy
 
 - Images are decoded, edited and encoded in your browser. There is no upload step and no server-side storage.
-- The single exception is loading by URL when the remote server doesn't allow cross-origin access, or when the link is `http://`. Then the image passes once through a stateless proxy (see [How it works](#how-it-works)). An `http://` link always takes this path, because the page's security policy (`connect-src 'self' https:`) blocks the direct fetch. The proxy streams the bytes back and doesn't keep a copy of the image. Our code logs nothing. Vercel keeps its own runtime log of requests to the function (method, path and query string, which holds the image URL, status, user agent and client IP) for 1 hour on the Hobby plan. Under the link field the app shows this notice: "Links are fetched through our server. Files you open, drop or paste never leave your browser."
+- The single exception is loading by URL when the remote server doesn't allow cross-origin access, or when the link is `http://`. Then the image passes once through a stateless proxy (see [How it works](#how-it-works)). An `http://` link always takes this path, because the page's security policy (`connect-src 'self' https:`) blocks the direct fetch. The proxy streams the bytes back and doesn't keep a copy of the image. Our code logs nothing; the server or platform that runs it may keep its own request logs, which can hold the image URL. Under the link field the app shows this notice: "Links are fetched through our server. Files you open, drop or paste never leave your browser."
 - Exported files contain no EXIF metadata. Camera model, timestamps and GPS coordinates from the original are dropped, because canvas export writes pixels only.
-- The hosted site counts page views anonymously with Vercel Web Analytics; the event holds the page address without query string or fragment, never an image, a file name or what you did with it. This code is in the production build of the hosted site only: a clone, `pnpm build` and the Docker image have no analytics code and make no third-party request.
-- Read the [privacy policy](https://blurmyimage.vercel.app/privacy-policy/) for what the hosted site counts, who receives it, and how long Vercel keeps it.
+- The code has no analytics, cookies or telemetry.
 
 ## How it works
 
@@ -119,7 +118,7 @@ This is the same model Photoshop uses for a Smart Filter with a layer mask, and 
 - accepts only PNG, JPEG, GIF, WebP, AVIF and BMP content types, checks the file's first bytes against the declared type, and re-labels the response with the canonical type for the format rather than passing the upstream header through,
 - caps the response size with a configurable limit (`MAX_BYTES`, default 4,400,000 bytes, below the 4.5 MB response body limit Vercel documents for Functions, which doesn't apply to streamed responses, so the proxy enforces its own cap: a 413 when the declared size is over the cap, and an aborted stream when the body grows past it) and times out slow fetches,
 - rejects cross-site callers (`Sec-Fetch-Site` / `Origin` checks),
-- relies on those header checks only to stop other websites from using the proxy. A script can forge them, so scripted abuse runs into a rate-limit rule on `/api/image` in the Vercel firewall, set to 30 requests per 60 seconds per IP and tested by hand on the live deployment. The proxy code has no rate limit of its own, so anyone running the Node entry or the Docker image has to put a rate limit in front of it. On the Hobby plan the project pauses when it goes over the plan limits, instead of billing,
+- relies on those header checks only to stop other websites from using the proxy. A script can forge them, and the proxy code has no rate limit of its own, so whoever hosts it has to put a rate limit in front of `/api/image` (see [docs/hosting.md](docs/hosting.md)),
 - stores nothing about the image and logs nothing itself.
 
 `app.ts` is platform-neutral: it takes a `fetch` function and uses only web-standard `Request` and `Response`. Vercel (`api/image.ts`) and Node in Docker (`server/entries/node.ts`) ship today. Cloudflare Workers would need its own fetch (the Node one in `node-fetch.ts` relies on `node:dns`) and its own entry file. See [docs/hosting.md](docs/hosting.md).

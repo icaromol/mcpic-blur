@@ -32,7 +32,7 @@ Only the production deployment and the `main` branch. The project is below 1.0.0
 ## Out of scope
 
 - **Blur is not redaction.** Blurred or pixelated text can sometimes be recovered. This is documented in the README's [Blur is not redaction](README.md#blur-is-not-redaction) section and is not a vulnerability.
-- **Hosting platform request logs.** Vercel keeps its standard request log (path including the image URL, IP address, user agent) for a short time. The README says so. Report it to Vercel if you think the platform mishandles it.
+- **Hosting platform request logs.** The server or platform that runs the proxy may keep request logs (path including the image URL, IP address, user agent). The README says so. Report it to the platform if you think it mishandles them.
 - **Denial of service by volume.** Request flooding is handled by the platform's firewall and quota limits. Flaws that make a *single* request cost far more than the documented caps are in scope.
 - **Missing headers or settings on hosts we do not control**, and reports that only show an outdated browser, a missing best-practice header on a static asset with no impact, or the output of an automated scanner without a working exploit.
 - Social engineering, physical attacks, and anything that requires a compromised device or browser.

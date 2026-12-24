@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en" data-title-pt="Política de privacidade | Blur My Image" data-description-pt="O que o Blur My Image guarda no seu navegador, o que o site conta com o Vercel Web Analytics e o que um link envia pelo proxy.">
+<html lang="en" data-title-pt="Política de privacidade | Blur My Image" data-description-pt="O que o Blur My Image guarda no seu navegador e o que um link envia pelo proxy.">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="What Blur My Image keeps in your browser, what the hosted site counts with Vercel Web Analytics, and what a link sends through the proxy." />
+    <meta name="description" content="What Blur My Image keeps in your browser, and what a link sends through the proxy." />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Privacy policy | Blur My Image" />
-    <meta property="og:description" content="What Blur My Image keeps in your browser, what the hosted site counts with Vercel Web Analytics, and what a link sends through the proxy." />
+    <meta property="og:description" content="What Blur My Image keeps in your browser, and what a link sends through the proxy." />
     <meta property="og:image" content="https://blurmyimage.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,13 +25,13 @@
       <div class="hero-grid wrap">
         <header class="hero" data-copy="en">
           <h1>Privacy policy</h1>
-          <p class="lede">What Blur My Image keeps in your browser, what the hosted site counts with Vercel Web Analytics, and what a link sends through the proxy.</p>
-          <p class="effective-date">Effective date: <time datetime="2026-12-04">2026-12-04</time>.</p>
+          <p class="lede">What Blur My Image keeps in your browser, and what a link sends through the proxy.</p>
+          <p class="effective-date">Effective date: <time datetime="2026-12-24">2026-12-24</time>.</p>
         </header>
         <header class="hero" lang="pt-BR" data-copy="pt-BR">
           <h1>Política de privacidade</h1>
-          <p class="lede">O que o Blur My Image guarda no seu navegador, o que o site conta com o Vercel Web Analytics e o que um link envia pelo proxy.</p>
-          <p class="effective-date">Data de vigência: <time datetime="2026-12-04">2026-12-04</time>.</p>
+          <p class="lede">O que o Blur My Image guarda no seu navegador e o que um link envia pelo proxy.</p>
+          <p class="effective-date">Data de vigência: <time datetime="2026-12-24">2026-12-24</time>.</p>
         </header>
         <div id="app"></div>
       </div>
@@ -39,8 +39,8 @@
       <div class="copy wrap">
         <section data-copy="en">
           <div class="prose">
-            <p>This page explains what Blur My Image does with your information when you use the hosted site. It covers the web app, not other tools that do not exist yet.</p>
-            <p>The short version: your image files stay in your browser. The hosted site counts page views with Vercel Web Analytics. Links are the one case where a file passes through a server.</p>
+            <p>This page explains what Blur My Image does with your information when you use it. It covers the web app, not other tools that do not exist yet.</p>
+            <p>The short version: your image files stay in your browser. The app has no analytics, tracking or telemetry. Links are the one case where a file passes through a server.</p>
           </div>
         </section>
 
@@ -51,20 +51,10 @@
           </div>
         </section>
 
-        <section class="ruled" aria-labelledby="counts" data-copy="en">
-          <div class="section-head"><h2 id="counts">What the hosted site counts</h2></div>
-          <div class="prose">
-            <p>The hosted site uses Vercel Web Analytics to count page views. It does not run on a clone, on a local <code>pnpm build</code> or in the Docker image. Those builds carry no analytics code and make no third-party request.</p>
-            <p>For each page view, Vercel records the page address without the query string or the fragment. Per Vercel's documentation, the event also holds the referrer, the country, region and city, the device and the browser. Vercel identifies a visitor with a hash of the incoming request and discards the session after 24 hours. Web Analytics does not use third-party cookies.</p>
-            <p>The count tells the maintainer how many people visit and which pages they read. It holds nothing about the image, the file name or the edits. No event carries image data.</p>
-            <p>Speed Insights is not built today. If it is added, this page changes first.</p>
-          </div>
-        </section>
-
         <section class="ruled" aria-labelledby="cookies" data-copy="en">
           <div class="section-head"><h2 id="cookies">Cookies and local storage</h2></div>
           <div class="prose">
-            <p>Web Analytics does not use third-party cookies. The editor stores your language and theme choice in your browser's local storage, on your device, and does not send that choice anywhere.</p>
+            <p>The app sets no cookies. The editor stores your language and theme choice in your browser's local storage, on your device, and does not send that choice anywhere.</p>
           </div>
         </section>
 
@@ -72,8 +62,8 @@
           <div class="section-head"><h2 id="links">Links: the one exception</h2></div>
           <div class="prose">
             <p>An https link loads straight into your browser when the image's own server allows it. If that server refuses, or the link starts with <code>http://</code>, the image passes once through a same-origin proxy on our server. The proxy streams the bytes back, keeps no copy of the image and logs nothing itself.</p>
-            <p>Vercel, the host, keeps its own runtime log of requests to the function. That log holds the method, the path and query string (which holds the image URL you pasted), the status, the user agent and the client IP. On the Hobby plan, Vercel keeps it for 1 hour.</p>
-            <p>To keep a file off our server, open the file instead of loading a link.</p>
+            <p>Whoever hosts a copy of the app runs that server, and the server or its platform may keep request logs. Those logs can hold the image URL you pasted and your IP address.</p>
+            <p>To keep a file off the server, open the file instead of loading a link.</p>
           </div>
         </section>
 
@@ -87,7 +77,7 @@
         <section class="ruled" aria-labelledby="who" data-copy="en">
           <div class="section-head"><h2 id="who">Who runs the site</h2></div>
           <div class="prose">
-            <p>The site runs on Vercel, which processes the page-view counts and the runtime logs described above. The project maintainer reads the aggregate counts in the Vercel dashboard.</p>
+            <p>This code is open source and anyone can host it. Whoever hosts the copy you are using runs its server and decides what that server logs.</p>
           </div>
         </section>
 
@@ -107,8 +97,8 @@
 
         <section lang="pt-BR" data-copy="pt-BR">
           <div class="prose">
-            <p>Esta página explica o que o Blur My Image faz com as suas informações quando você usa o site hospedado. Ela cobre o aplicativo web, não outras ferramentas que ainda não existem.</p>
-            <p>O resumo: os seus arquivos de imagem ficam no seu navegador. O site hospedado conta visitas de página com o Vercel Web Analytics. Links são o único caso em que um arquivo passa por um servidor.</p>
+            <p>Esta página explica o que o Blur My Image faz com as suas informações quando você o usa. Ela cobre o aplicativo web, não outras ferramentas que ainda não existem.</p>
+            <p>O resumo: os seus arquivos de imagem ficam no seu navegador. O aplicativo não tem análise de uso, rastreamento nem telemetria. Links são o único caso em que um arquivo passa por um servidor.</p>
           </div>
         </section>
 
@@ -119,20 +109,10 @@
           </div>
         </section>
 
-        <section class="ruled" aria-labelledby="pt-counts" lang="pt-BR" data-copy="pt-BR">
-          <div class="section-head"><h2 id="pt-counts">O que o site hospedado conta</h2></div>
-          <div class="prose">
-            <p>O site hospedado usa o Vercel Web Analytics para contar visitas de página. Ele não roda numa cópia clonada, num <code>pnpm build</code> local nem na imagem Docker. Essas versões não carregam código de análise e não fazem requisição a terceiros.</p>
-            <p>Para cada visita de página, a Vercel registra o endereço da página sem a query string e sem o fragmento. Segundo a documentação da Vercel, o evento também guarda o referenciador, o país, a região e a cidade, o dispositivo e o navegador. A Vercel identifica um visitante por um hash da requisição recebida e descarta a sessão depois de 24 horas. O Web Analytics não usa cookies de terceiros.</p>
-            <p>A contagem mostra ao mantenedor quantas pessoas visitam e quais páginas leem. Ela não guarda nada sobre a imagem, o nome do arquivo ou as edições. Nenhum evento leva dados da imagem.</p>
-            <p>O Speed Insights não está ativo hoje. Se for adicionado, esta página muda antes.</p>
-          </div>
-        </section>
-
         <section class="ruled" aria-labelledby="pt-cookies" lang="pt-BR" data-copy="pt-BR">
           <div class="section-head"><h2 id="pt-cookies">Cookies e armazenamento local</h2></div>
           <div class="prose">
-            <p>O Web Analytics não usa cookies de terceiros. O editor guarda a sua escolha de idioma e de tema no armazenamento local do navegador, no seu dispositivo, e não envia essa escolha a lugar nenhum.</p>
+            <p>O aplicativo não grava cookies. O editor guarda a sua escolha de idioma e de tema no armazenamento local do navegador, no seu dispositivo, e não envia essa escolha a lugar nenhum.</p>
           </div>
         </section>
 
@@ -140,8 +120,8 @@
           <div class="section-head"><h2 id="pt-links">Links: a única exceção</h2></div>
           <div class="prose">
             <p>Um link https carrega direto no seu navegador quando o servidor da própria imagem permite. Se esse servidor recusar, ou se o link começar com <code>http://</code>, a imagem passa uma vez por um proxy no mesmo servidor do site. O proxy devolve os bytes, não guarda cópia da imagem e não registra nada por conta própria.</p>
-            <p>A Vercel, a hospedagem, mantém o próprio registro de execução das requisições à função. Esse registro guarda o método, o caminho e a query string (que contém o endereço da imagem que você colou), o status, o agente do usuário e o IP do cliente. No plano Hobby, a Vercel guarda esse registro por 1 hora.</p>
-            <p>Para manter um arquivo fora do nosso servidor, abra o arquivo em vez de carregar um link.</p>
+            <p>Quem hospeda uma cópia do aplicativo opera esse servidor, e o servidor ou a plataforma dele pode guardar registros das requisições. Esses registros podem conter o endereço da imagem que você colou e o seu IP.</p>
+            <p>Para manter um arquivo fora do servidor, abra o arquivo em vez de carregar um link.</p>
           </div>
         </section>
 
@@ -155,7 +135,7 @@
         <section class="ruled" aria-labelledby="pt-who" lang="pt-BR" data-copy="pt-BR">
           <div class="section-head"><h2 id="pt-who">Quem opera o site</h2></div>
           <div class="prose">
-            <p>O site roda na Vercel, que processa as contagens de visitas e os registros de execução descritos acima. O mantenedor do projeto lê as contagens agregadas no painel da Vercel.</p>
+            <p>Este código é aberto e qualquer pessoa pode hospedá-lo. Quem hospeda a cópia que você está usando opera o servidor dela e decide o que esse servidor registra.</p>
           </div>
         </section>
 

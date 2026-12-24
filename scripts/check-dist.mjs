@@ -1,15 +1,9 @@
-// Fails when the default build contains analytics or tracking code.
+// Fails when the build contains analytics or tracking code.
 // The privacy promise is "no analytics, no tracking pixels"; this keeps a dependency from breaking it silently.
-// The one exception is the Vercel page-view counter in the hosted production build, behind the same
-// VERCEL_ENV flag as vite.config.ts; every other build, and every other tracker, stays forbidden.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const DIST = "dist";
-
-const HOSTED = process.env.VERCEL_ENV === "production";
-
-const HOSTED_ANALYTICS = ["_vercel/insights", "vercel-scripts.com"];
 
 const FORBIDDEN = [
   "google-analytics",
@@ -39,10 +33,6 @@ const FORBIDDEN = [
   "sendBeacon",
 ];
 
-const needles = HOSTED
-  ? FORBIDDEN.filter((needle) => !HOSTED_ANALYTICS.includes(needle))
-  : FORBIDDEN;
-
 function* files(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
@@ -57,7 +47,7 @@ try {
   for (const path of files(DIST)) {
     const text = readFileSync(path).toString("latin1");
     scanned++;
-    for (const needle of needles) {
+    for (const needle of FORBIDDEN) {
       if (text.toLowerCase().includes(needle.toLowerCase())) {
         hits.push(`${path}: ${needle}`);
       }
@@ -80,10 +70,4 @@ if (hits.length > 0) {
   );
   process.exit(1);
 }
-console.log(
-  `Dist check passed: ${scanned} files, ${
-    HOSTED
-      ? "only the Vercel page-view counter is allowed"
-      : "no analytics references"
-  }.`,
-);
+console.log(`Dist check passed: ${scanned} files, no analytics references.`);

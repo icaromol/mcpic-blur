@@ -5,7 +5,7 @@ const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const PATH = "/privacy-policy/";
 const EN_TITLE = "Privacy policy | Blur My Image";
 const EN_DESCRIPTION =
-  "What Blur My Image keeps in your browser, what the hosted site counts with Vercel Web Analytics, and what a link sends through the proxy.";
+  "What Blur My Image keeps in your browser, and what a link sends through the proxy.";
 const EN_H1 = "Privacy policy";
 const PT_TITLE = "Política de privacidade | Blur My Image";
 const PT_H1 = "Política de privacidade";

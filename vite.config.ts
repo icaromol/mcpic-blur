@@ -19,12 +19,6 @@ export default defineConfig({
       fullInstall: false,
     }),
   ],
-  // Only the hosted production deployment counts visits; every other build has no analytics code.
-  define: {
-    __HOSTED_ANALYTICS__: JSON.stringify(
-      process.env.VERCEL_ENV === "production",
-    ),
-  },
   // jSquash loads its WebAssembly with import.meta.url, which pre-bundling would break.
   optimizeDeps: { exclude: ["@jsquash/webp"] },
   // Playwright runs against `vite preview`, so e2e tests run under the real CSP.

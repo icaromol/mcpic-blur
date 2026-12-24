@@ -33,10 +33,6 @@ Start on **Vercel Hobby**. It costs nothing, it pauses instead of billing, and t
 
 Write the proxy so that leaving Vercel means swapping one entry file (see [Portable layout](#portable-layout)), and build the Docker image in CI (`ci.yml`, on `main` and on PRs that change the `Dockerfile`, `.dockerignore`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `server/**` or `security-headers.ts`) from day one so the exit path is tested before it's needed.
 
-## Analytics
-
-Vercel Web Analytics runs on the hosted production deployment only. `vite.config.ts` turns it on when `VERCEL_ENV` is `production`; any other build leaves `@vercel/analytics` out of the bundle. `src/analytics.ts` sends page views only, cut to origin and path, and drops custom events. Enable Web Analytics in the Vercel dashboard for the project. On Hobby, collection pauses at the event limit and the app keeps working.
-
 ## Vercel Hobby caveats
 
 1. **Non-commercial only.** Adding ads, and possibly a donation button, requires Pro or moving off. This is the most likely migration trigger, before traffic.

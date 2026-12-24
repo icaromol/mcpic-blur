@@ -2,8 +2,7 @@
   "app": {
     "github": "Blur My Image no GitHub",
     "tagline": "Desfoque a imagem inteira ou como quiser. Os arquivos de imagem nunca saem do seu navegador.",
-    "dropOverlay": "Solte a imagem para abrir",
-    "privacy": "Seu trabalho não sai do navegador. Suas imagens continuam privadas. Só contamos visitas, de forma anônima."
+    "dropOverlay": "Solte a imagem para abrir"
   },
   "language": {
     "label": "Idioma"

@@ -2,8 +2,7 @@
   "app": {
     "github": "Blur My Image on GitHub",
     "tagline": "Blur all of an image or just the parts you paint. Image files never leave your device.",
-    "dropOverlay": "Drop the image to open it",
-    "privacy": "Your work stays in your browser. Your images stay private. We only count visits, anonymously."
+    "dropOverlay": "Drop the image to open it"
   },
   "language": {
     "label": "Language"

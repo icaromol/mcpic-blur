@@ -130,7 +130,7 @@ A change is done when:
 1. `pnpm check`, `pnpm test:coverage`, `pnpm build`, `pnpm build:server` and `pnpm size` pass locally, and `pnpm test:e2e` passes if it touches loading, painting or export.
 2. New behavior has tests at the layer listed above; a bug fix has a regression test.
 3. No new dependency without an accepted issue. A new dependency has a license on the allowlist (`node scripts/check-licenses.mjs`), no `pnpm audit` finding at high severity, and is not reachable from the initial bundle unless it has to be.
-4. No analytics, tracking or cookies in any build but the hosted production one; no analytics touches image data, and no network request carries image data, in any build (`node scripts/check-dist.mjs` checks the default build; `e2e/hosted-analytics.e2e.ts` checks the hosted build).
+4. No analytics, tracking or cookies in any build, and no network request carries image data (`node scripts/check-dist.mjs` checks the build).
 5. User-facing text exists in both languages.
 6. README and `docs/` are updated if behavior, shortcuts, privacy or the proxy changed.
 7. The PR title follows Conventional Commits and the PR does one thing.
@@ -193,7 +193,7 @@ api/
 e2e/                    Playwright tests (*.e2e.ts) and helpers
 scripts/
   check-licenses.mjs    dependency license allowlist
-  check-dist.mjs        fails if the default build contains analytics or tracking
+  check-dist.mjs        fails if the build contains analytics or tracking
 docs/
   quality.md            this file
   hosting.md            where it runs, costs, how to move

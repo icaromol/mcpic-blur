@@ -7,9 +7,3 @@ import "./ui/landing.css";
 
 await setLocale(resolveLocale(savedLocale(), navigator.languages));
 createApp(App).use(i18n).mount("#app");
-
-if (__HOSTED_ANALYTICS__) {
-  import("./analytics")
-    .then(({ startAnalytics }) => startAnalytics())
-    .catch(() => undefined);
-}

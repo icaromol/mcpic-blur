@@ -104,9 +104,7 @@ test("the WebAssembly WebP encoder also runs under the CSP", async ({
   expect(errors).toEqual([]);
 });
 
-test("the default build has no analytics and shows no visit-count line", async ({
-  page,
-}) => {
+test("the build makes no analytics request", async ({ page }) => {
   const analytics: string[] = [];
   page.on("request", (request) => {
     if (
@@ -117,6 +115,5 @@ test("the default build has no analytics and shows no visit-count line", async (
   });
   await page.goto("/");
   await expect(page.getByLabel("Language")).toBeVisible();
-  await expect(page.getByText("We only count visits")).toHaveCount(0);
   expect(analytics).toEqual([]);
 });

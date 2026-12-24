@@ -11,7 +11,6 @@ import LeaveConfirmDialog from "./LeaveConfirmDialog.vue";
 import { type Command, globalCommandFor } from "./shortcuts";
 
 const { t, locale } = useTranslation();
-const hostedAnalytics = __HOSTED_ANALYTICS__;
 const editor = useEditor();
 const { tool, hasImage, loading, error, notice } = editor;
 const canvas = shallowRef<HTMLCanvasElement | null>(null);
@@ -206,8 +205,6 @@ onBeforeUnmount(() => {
 
     <LeaveConfirmDialog v-if="leaveOpen" @stay="stayEditing" @leave="leaveEditor" />
 
-    <p v-if="hostedAnalytics" class="privacy-line">{{ t("app.privacy") }}</p>
-
     <div v-if="dragging" class="drop-overlay" aria-hidden="true">{{ t("app.dropOverlay") }}</div>
   </div>
 </template>
@@ -217,12 +214,6 @@ onBeforeUnmount(() => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-}
-
-.privacy-line {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.875rem;
 }
 
 .drop-overlay {

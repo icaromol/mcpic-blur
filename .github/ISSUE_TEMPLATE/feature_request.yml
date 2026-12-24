@@ -46,7 +46,7 @@ body:
       options:
         - label: This serves loading, blurring or exporting an image. It is not cropping, resizing, rotating, text, accounts, cloud storage or batch processing.
           required: true
-        - label: It needs no analytics that touches image data, no account and no image upload to a server.
+        - label: It needs no analytics, no account and no image upload to a server.
           required: true
         - label: I searched existing issues and the README backlog.
           required: true
