@@ -1,6 +1,6 @@
 {
   "name": "@mcpic/blur",
-  "version": "0.11.0",
+  "version": "0.11.1",
   "description": "Blur, pixelate and motion-blur image files on your own machine: the Blur My Image engine and an MCP tool.",
   "keywords": [
     "blur",
@@ -70,7 +70,7 @@
   },
   "packageManager": "pnpm@12.18.0",
   "engines": {
-    "node": ">=26"
+    "node": ">=24"
   },
   "scripts": {
     "dev": "vite",
