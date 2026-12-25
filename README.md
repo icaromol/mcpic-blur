@@ -145,7 +145,7 @@ Canvas 2D's `ctx.filter = 'blur()'` was considered and rejected: it only provide
 
 ## Use the engine from npm
 
-The effects also run without a browser, as `@mcpic/blur`. It needs Node.js 26.
+The effects also run without a browser, as `@mcpic/blur`. It needs Node.js 24.
 
 ```bash
 npm install @mcpic/blur
