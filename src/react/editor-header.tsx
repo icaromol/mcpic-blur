@@ -1,3 +1,4 @@
+import type { MouseEvent } from "react";
 import { useTranslation } from "./i18n";
 import { LanguageSelect } from "./language-select";
 import { ThemeSelect } from "./theme-select";
@@ -5,13 +6,22 @@ import "./editor-header.css";
 
 const repository = "https://github.com/icaromol/blur-my-image-online-and-free";
 
-export function EditorHeader() {
+export function EditorHeader({
+  onLogoClick,
+}: {
+  onLogoClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+}) {
   const { t, locale } = useTranslation();
 
   return (
     <header className="top editor-header" lang={locale}>
       {/* biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link. */}
-      <a className="logo" href="/" aria-label="Blur My Image" />
+      <a
+        className="logo"
+        href="/"
+        aria-label="Blur My Image"
+        onClick={onLogoClick}
+      />
       <ThemeSelect />
       <LanguageSelect />
       {/* biome-ignore lint/a11y/useAnchorContent: the mark is the content; aria-label names the link, because a text child would be read twice next to the tip. */}

@@ -1,5 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import {
+  type MouseEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+import { createPortal, flushSync } from "react-dom";
 import { readClipboard } from "../input/clipboard";
 import { type Command, globalCommandFor } from "../ui/shortcuts";
 import { EditorProvider, useEditorState } from "./editor-context";
@@ -9,6 +15,7 @@ import { createEditorStore, type EditorStore } from "./editor-store";
 import { EditorWorkspace } from "./editor-workspace";
 import { errorKey, useTranslation } from "./i18n";
 import { ImageInput } from "./image-input";
+import { LeaveConfirmDialog } from "./leave-confirm-dialog";
 import "./app.css";
 
 function runCommand(editor: EditorStore, command: Command): void {
@@ -53,8 +60,9 @@ function hasFiles(event: DragEvent): boolean {
 
 function Layout({ editor }: { editor: EditorStore }) {
   const { t, locale } = useTranslation();
-  const { hasImage, loading, error, notice } = useEditorState();
+  const { hasImage, loading, error, notice, canUndo } = useEditorState();
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
+  const [leaveFrom, setLeaveFrom] = useState<HTMLAnchorElement | null>(null);
   const [dragging, setDragging] = useState(false);
   const [tipsOff, setTipsOff] = useState(false);
   const [revealed, setRevealed] = useState(0);
@@ -182,7 +190,19 @@ function Layout({ editor }: { editor: EditorStore }) {
   }, [editor, openFile, openUrl, reveal]);
 
   const onInvalid = (code: string) => editor.update({ error: code });
-  const header = <EditorHeader />;
+
+  function onLogoClick(event: MouseEvent<HTMLAnchorElement>) {
+    if (!hasImage || !canUndo) return;
+    event.preventDefault();
+    setLeaveFrom(event.currentTarget);
+  }
+
+  function stayEditing() {
+    const logo = leaveFrom;
+    flushSync(() => setLeaveFrom(null));
+    logo?.focus();
+  }
+  const header = <EditorHeader onLogoClick={onLogoClick} />;
   const topbar = document.getElementById("topbar");
 
   return (
@@ -221,6 +241,13 @@ function Layout({ editor }: { editor: EditorStore }) {
               onInvalid={onInvalid}
             />
           }
+        />
+      )}
+
+      {leaveFrom && (
+        <LeaveConfirmDialog
+          onStay={stayEditing}
+          onLeave={() => window.location.assign("/")}
         />
       )}
 

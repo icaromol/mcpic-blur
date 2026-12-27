@@ -3,7 +3,8 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from "vue";
 import { useTranslation } from "../i18n";
 import AppIcon from "./AppIcon.vue";
 import { themeDark, themeLight } from "./icons";
-import { applyTheme, chooseTheme, systemDark, type Theme, theme, themes } from "./theme";
+import { applyTheme, chooseTheme, theme } from "./theme";
+import { systemDark, type Theme, themes } from "./theme-core";
 
 const { t } = useTranslation();
 const open = ref(false);

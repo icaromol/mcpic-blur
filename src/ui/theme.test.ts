@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import initScript from "../../public/theme-init.js?raw";
-import { isDark, parseTheme, savedTheme, themes } from "./theme";
+import { isDark, parseTheme, savedTheme, themes } from "./theme-core";
 
 afterEach(() => vi.unstubAllGlobals());
 
