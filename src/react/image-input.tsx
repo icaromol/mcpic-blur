@@ -7,18 +7,14 @@ import {
   useState,
 } from "react";
 import { parseImageUrl } from "../input/url";
-import {
-  info,
-  link as linkIcon,
-  load as loadIcon,
-  openImage,
-} from "../ui/icons";
 import { AppIcon } from "./app-icon";
 import { useTranslation } from "./i18n";
+import { info, link as linkIcon, load as loadIcon, openImage } from "./icons";
 import "./image-input.css";
 
 interface ImageInputProps {
   compact?: boolean;
+  direct: boolean;
   loading: boolean;
   onFile: (file: File) => void;
   onUrl: (url: URL) => void;
@@ -27,12 +23,14 @@ interface ImageInputProps {
 
 export function ImageInput({
   compact = false,
+  direct,
   loading,
   onFile,
   onUrl,
   onInvalid,
 }: ImageInputProps) {
   const { t } = useTranslation();
+  const linkNotice = t(direct ? "input.linkNoticeDirect" : "input.linkNotice");
   const picker = useRef<HTMLInputElement>(null);
   const infoRoot = useRef<HTMLDivElement>(null);
   const [link, setLink] = useState("");
@@ -136,7 +134,7 @@ export function ImageInput({
       </form>
       {compact ? (
         <p id="image-url-notice" className="url-notice">
-          {t("input.linkNotice")}
+          {linkNotice}
         </p>
       ) : (
         <div ref={infoRoot} className={`info${infoOpen ? " open" : ""}`}>
@@ -153,7 +151,7 @@ export function ImageInput({
           </button>
           <div id="privacy-notes" className="info-tip" role="tooltip">
             <p>{t("app.tagline")}</p>
-            <p id="image-url-notice">{t("input.linkNotice")}</p>
+            <p id="image-url-notice">{linkNotice}</p>
           </div>
         </div>
       )}

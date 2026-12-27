@@ -1,7 +1,7 @@
 import { type ExportFormat, exportFormats } from "../export/encode";
-import { download, format as formatIcon } from "../ui/icons";
 import { AppIcon } from "./app-icon";
 import { useTranslation } from "./i18n";
+import { download, format as formatIcon } from "./icons";
 import "./export-controls.css";
 
 const formatIds = Object.keys(exportFormats) as ExportFormat[];

@@ -133,11 +133,11 @@ This is the same model Photoshop uses for a Smart Filter with a layer mask, and 
 
 | Area | Choice | Why |
 | --- | --- | --- |
-| UI | Vue 3 + TypeScript | Small surface, reactive state for a single-screen app |
-| Build | Vite | Standard for Vue, fast dev server |
+| UI | React 19 + TypeScript | The editor is a component, so a host page can embed it (see [Use the editor in a page](#use-the-editor-in-a-page)) |
+| Build | Vite | Fast dev server, library mode for the `./react` export |
 | Rendering | PixiJS 8 + pixi-filters | Maintained WebGL engine with the blur filters already written |
 | WebP fallback | @jsquash/webp | libwebp in WASM, loaded only where native encoding is missing |
-| i18n | vue-i18n | Official Vue i18n library; typed keys, plurals and number formatting, locales loaded on demand |
+| i18n | A small store in `src/react/i18n.ts` | Typed keys, `Intl` number formatting, locales loaded on demand |
 | URL proxy | Hono, deployed as one Vercel Function | The only server code; web-standard APIs keep it portable |
 | Lint + format | Biome | One tool, one config |
 | Unit tests | Vitest | |
@@ -166,6 +166,32 @@ const result = await blurApply.run({ path: "/absolute/path/shot.png", effect: "p
 
 This writes `shot-blurred.png` next to the image. The arguments, limits and differences from the web app are in [docs/node-engine.md](docs/node-engine.md). Blur and pixelation are [not redaction](#blur-is-not-redaction).
 
+## Use the editor in a page
+
+The editor is also a React component, `@mcpic/blur/react`, that a page or an iframe can mount. It brings its own styles (the tokens and the editor's CSS, none of the landing page's) and needs no header, `#topbar` or `#app` in the page.
+
+```bash
+npm install @mcpic/blur react react-dom pixi.js pixi-filters @jsquash/webp
+```
+
+```jsx
+import { createRoot } from "react-dom/client";
+import { BlurEditor } from "@mcpic/blur/react";
+import "@mcpic/blur/react/style.css";
+
+createRoot(document.getElementById("root")).render(<BlurEditor />);
+```
+
+`react`, `react-dom`, `pixi.js`, `pixi-filters` and `@jsquash/webp` are optional peer dependencies: your bundler resolves them, and the editor loads PixiJS, the WebP encoder and the second language only when they are needed. Build with a bundler that handles `new URL(..., import.meta.url)` for the WebP encoder's WebAssembly (Vite does).
+
+- `proxyUrl` (optional): an endpoint like the site's `/api/image` that fetches a link the image's own site won't share across origins. Without it a link is fetched only directly and fails with "The image couldn't be loaded from that link." when the site doesn't allow cross-origin reads, so a link depends on the image server sending CORS headers. The notice under the link field then says that links load straight from their own site.
+- `header` (optional): a function that returns the site chrome (logo, theme, language) drawn above the editor. It receives `{ hasImage, onLogoClick }`; give `onLogoClick` to your logo link and the editor asks before leaving a page with edits. Nothing is drawn by default.
+
+What the host page needs:
+
+- A Content-Security-Policy that allows `'wasm-unsafe-eval'` in `script-src` (the WebP encoder, only in browsers that can't encode WebP natively) and `blob:` in `img-src`. PixiJS runs without `unsafe-eval`. [`security-headers.ts`](security-headers.ts) is the policy the site ships and tests against; add `connect-src https:` so links can load directly.
+- Light and dark colors follow the `dark` class on the page's `<html>`; the editor does not set it. The language follows the saved choice, then the browser's languages.
+
 ## Development
 
 Requires Node.js 26 and pnpm.
@@ -177,11 +203,19 @@ pnpm check          # Biome (warnings fail) and type check
 pnpm test           # unit tests
 pnpm test:coverage  # unit tests with coverage thresholds for src/core and server/proxy
 pnpm build          # production build in dist/, with third-party licenses in dist/licenses.md
-pnpm build:core     # the engine package in dist-core/
+pnpm build:core     # the engine package and the React editor in dist-core/
+node scripts/check-react-export.mjs  # the ./react export is complete and has no /api/ in it (after build:core)
 pnpm size           # bundle size budgets (run after build)
 pnpm test:e2e       # Playwright on Chromium, against the production build under the real CSP
 pnpm test:e2e:all   # Playwright on Chromium, Firefox and WebKit
 ```
+
+Bundle budgets (`pnpm size`, brotli) moved when the editor changed from Vue to React. "Initial JS" counts the entry and the chunks it imports statically, not the lazy ones (PixiJS, the WebP encoder, the second language):
+
+| | Initial JS | All JS except the WebP encoder |
+| --- | --- | --- |
+| Vue | 50.52 kB | 204.43 kB |
+| React | 72.04 kB | 224.52 kB |
 
 Playwright needs its browsers once: `pnpm exec playwright install --with-deps chromium` (or without `chromium` for all three).
 
@@ -196,7 +230,7 @@ docker run -p 3000:3000 blur-my-image   # static site + proxy at http://localhos
 
 ### Project layout
 
-The folder tree and the import rules between folders are in [docs/quality.md](docs/quality.md#project-layout). In short: `src/core/` is the engine, published as `@mcpic/blur` (`pnpm build:core`, output in `dist-core/`), the rest of `src/` is the browser app (`input/`, `browser/`, `export/`, `ui/`, `i18n/`), `server/` and `api/` are the URL proxy, and `security-headers.ts` holds the page's security headers for every host.
+The folder tree and the import rules between folders are in [docs/quality.md](docs/quality.md#project-layout). In short: `src/core/` is the engine, published as `@mcpic/blur` (`pnpm build:core`, output in `dist-core/`), the rest of `src/` is the browser app (`input/`, `browser/`, `export/`, `react/`, `i18n/`; `react/blur-editor.tsx` is the `@mcpic/blur/react` entry and `react/main.tsx` mounts it on the site), `server/` and `api/` are the URL proxy, and `security-headers.ts` holds the page's security headers for every host.
 
 The frontend reads the proxy location from `VITE_PROXY_URL` (default `/api/image`), so static hosting and the proxy can be split across platforms.
 
@@ -234,7 +268,7 @@ Not in v1. Ordered by how often the effect or feature shows up across the tools 
 
 Issues and pull requests are welcome. Before opening a PR:
 
-1. Run `pnpm check` and `pnpm test`. The pre-commit hook runs gitleaks and Biome on the staged files, plus `vue-tsc` when the commit stages a TypeScript or Vue file, `package.json` or a `tsconfig*.json`.
+1. Run `pnpm check` and `pnpm test`. The pre-commit hook runs gitleaks and Biome on the staged files, plus `tsc --build` when the commit stages a TypeScript file, `package.json` or a `tsconfig*.json`.
 2. Keep one change per PR.
 3. If you add an effect, include a before/after screenshot in the PR description.
 

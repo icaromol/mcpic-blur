@@ -41,6 +41,23 @@ describe("fetchImage", () => {
     );
   });
 
+  it("uses the direct response when there is no proxy", async () => {
+    const fetcher = vi.fn(async () => imageResponse());
+    const blob = await fetchImage(target, undefined, fetcher);
+    expect(blob.size).toBe(3);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("fails with load_failed, without a second request, when the direct request is blocked and there is no proxy", async () => {
+    const fetcher = vi.fn(async () => {
+      throw new TypeError("Failed to fetch");
+    });
+    await expect(fetchImage(target, undefined, fetcher)).rejects.toMatchObject({
+      code: "load_failed",
+    });
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
   it("doesn't use the proxy when the site answered with an error", async () => {
     const fetcher = vi.fn(async () => new Response("", { status: 404 }));
     await expect(fetchImage(target, PROXY, fetcher)).rejects.toMatchObject({

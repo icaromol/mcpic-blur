@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { savedTheme, saveTheme, showTheme, type Theme } from "../ui/theme-core";
+import { savedTheme, saveTheme, showTheme, type Theme } from "./theme-core";
 
 let theme: Theme = savedTheme();
 const listeners = new Set<() => void>();

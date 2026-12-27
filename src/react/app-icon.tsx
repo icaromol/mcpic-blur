@@ -17,7 +17,7 @@ export function AppIcon({
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
-      // biome-ignore lint/security/noDangerouslySetInnerHtml: the icons are the constants in ui/icons.ts, never user input.
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: the icons are the constants in icons.ts, never user input.
       dangerouslySetInnerHTML={{ __html: icon }}
     />
   );

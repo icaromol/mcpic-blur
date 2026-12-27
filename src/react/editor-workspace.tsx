@@ -1,11 +1,4 @@
 import type { ReactNode } from "react";
-import {
-  brushSize as brushSizeIcon,
-  effectGaussian,
-  redo,
-  undo,
-} from "../ui/icons";
-import type { Command } from "../ui/shortcuts";
 import { AppIcon } from "./app-icon";
 import { ApplicatorControls } from "./applicator-controls";
 import { EditorCanvas } from "./editor-canvas";
@@ -14,6 +7,13 @@ import { MIN_BRUSH } from "./editor-store";
 import { EffectSettings } from "./effect-settings";
 import { ExportControls } from "./export-controls";
 import { useTranslation } from "./i18n";
+import {
+  brushSize as brushSizeIcon,
+  effectGaussian,
+  redo,
+  undo,
+} from "./icons";
+import type { Command } from "./shortcuts";
 import { SliderCard } from "./slider-card";
 import { ToolRail } from "./tool-rail";
 import { ZoomControls } from "./zoom-controls";

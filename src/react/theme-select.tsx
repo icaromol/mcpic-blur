@@ -1,10 +1,10 @@
 import { type KeyboardEvent, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { themeDark, themeLight } from "../ui/icons";
-import { systemDark, type Theme, themes } from "../ui/theme-core";
 import { AppIcon } from "./app-icon";
 import { useTranslation } from "./i18n";
+import { themeDark, themeLight } from "./icons";
 import { applyTheme, chooseTheme, currentTheme, useTheme } from "./theme";
+import { systemDark, type Theme, themes } from "./theme-core";
 import "./theme-select.css";
 
 export function ThemeSelect() {

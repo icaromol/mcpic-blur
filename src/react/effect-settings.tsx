@@ -1,6 +1,6 @@
 import { type EffectId, effectCatalog } from "../core/effect-catalog";
-import { angle as angleIcon } from "../ui/icons";
 import { useTranslation } from "./i18n";
+import { angle as angleIcon } from "./icons";
 import { SliderCard } from "./slider-card";
 
 export function EffectSettings({

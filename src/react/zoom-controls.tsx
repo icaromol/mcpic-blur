@@ -1,11 +1,7 @@
-import {
-  zoomFit,
-  zoomIn as zoomInIcon,
-  zoomOut as zoomOutIcon,
-} from "../ui/icons";
 import { AppIcon } from "./app-icon";
 import { useEditorState, useEditorStore } from "./editor-context";
 import { useTranslation } from "./i18n";
+import { zoomFit, zoomIn as zoomInIcon, zoomOut as zoomOutIcon } from "./icons";
 import "./zoom-controls.css";
 
 export function ZoomControls() {

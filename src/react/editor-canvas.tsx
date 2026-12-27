@@ -8,8 +8,8 @@ import {
 import { toImagePoint } from "../core/brush-geometry";
 import type { Point } from "../core/history";
 import type { ImageSize } from "../core/image-size";
-import { type CanvasCommand, canvasCommandFor } from "../ui/shortcuts";
 import { useTranslation } from "./i18n";
+import { type CanvasCommand, canvasCommandFor } from "./shortcuts";
 import "./editor-canvas.css";
 
 interface EditorCanvasProps {

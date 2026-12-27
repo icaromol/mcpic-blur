@@ -24,7 +24,8 @@
     "urlPlaceholder": "Paste an image link",
     "load": "Load",
     "loading": "Loading…",
-    "linkNotice": "Links are fetched through our server. Files you open, drop or paste never leave your browser."
+    "linkNotice": "Links are fetched through our server. Files you open, drop or paste never leave your browser.",
+    "linkNoticeDirect": "Links load straight from their own site. Files you open, drop or paste never leave your browser."
   },
   "toolbar": {
     "effect": "Effect",

@@ -52,10 +52,11 @@ async function readDirect(response: Response, maxBytes: number): Promise<Blob> {
 }
 
 // Tries a direct CORS request first. If the site refuses cross-origin access (fetch throws),
-// the image goes once through the stateless proxy so the canvas isn't tainted.
+// the image goes once through the stateless proxy so the canvas isn't tainted. Without a proxy
+// the link just fails.
 export async function fetchImage(
   url: URL,
-  proxyUrl: string,
+  proxyUrl?: string,
   fetcher: typeof fetch = fetch,
   maxBytes = MAX_DIRECT_BYTES,
 ): Promise<Blob> {
@@ -86,6 +87,7 @@ export async function fetchImage(
     return readDirect(direct, maxBytes);
   }
 
+  if (!proxyUrl) throw new CodedError("load_failed");
   let proxied: Response;
   try {
     proxied = await fetcher(`${proxyUrl}?url=${encodeURIComponent(url.href)}`);

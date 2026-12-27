@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
 import proxySource from "../../server/proxy/app.ts?raw";
 import { effectIds } from "../core/effect-catalog";
-import { errorKey } from "./index";
+import { errorKey } from "../react/i18n";
 import { localeIds } from "./locales";
 
 type Tree = { [key: string]: string | Tree };
 
-// Raw text: the i18n build plugin turns imported message files into compiled functions.
 const files = Object.fromEntries(
   Object.entries(
     import.meta.glob<string>("./messages/*.json", {

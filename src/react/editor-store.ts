@@ -25,7 +25,7 @@ import {
   zoomOut as nextZoomOut,
   wheelZoom as wheelNextZoom,
   zoomPercent,
-} from "../ui/zoom";
+} from "./zoom";
 
 export type Tool = "blur" | "eraser";
 export type Applicator = "solid" | "brush" | "spray";
@@ -118,7 +118,7 @@ function brushLimit(image: ImageSize, viewport: ImageSize, zoom: number) {
   );
 }
 
-export function createEditorStore(proxyUrl: string): EditorStore {
+export function createEditorStore(proxyUrl?: string): EditorStore {
   const history = new History();
   const listeners = new Set<() => void>();
 

@@ -7,7 +7,7 @@ trustPolicy: no-downgrade
 blockExoticSubdeps: true
 # Fail the install if a dependency has an unreviewed build script.
 strictDepBuilds: true
-# No dependency is allowed to run install scripts. esbuild (via @intlify/unplugin-vue-i18n)
-# is denied explicitly; it is only needed for .js/.ts locale files and ours are JSON.
+# No dependency is allowed to run install scripts. esbuild (an optional peer of Vite) is denied
+# explicitly: Vite bundles with Rolldown and nothing here needs esbuild.
 allowBuilds:
   esbuild: false

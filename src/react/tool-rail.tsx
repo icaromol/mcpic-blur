@@ -1,14 +1,14 @@
 import { type EffectId, effectIds } from "../core/effect-catalog";
+import { AppIcon } from "./app-icon";
+import type { Tool } from "./editor-store";
+import { useTranslation } from "./i18n";
 import {
   effectGaussian,
   effectMotion,
   effectPixelate,
   toolBrush,
   toolEraser,
-} from "../ui/icons";
-import { AppIcon } from "./app-icon";
-import type { Tool } from "./editor-store";
-import { useTranslation } from "./i18n";
+} from "./icons";
 import "./tool-rail.css";
 
 const effectIcons: Record<EffectId, string> = {

@@ -1,7 +1,7 @@
 import { MAX_INTENSITY, MIN_INTENSITY } from "../core/intensity";
-import { intensity as intensityIcon } from "../ui/icons";
 import type { Applicator } from "./editor-store";
 import { useTranslation } from "./i18n";
+import { intensity as intensityIcon } from "./icons";
 import { SliderCard } from "./slider-card";
 import "./applicator-controls.css";
 

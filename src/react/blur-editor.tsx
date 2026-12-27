@@ -1,22 +1,25 @@
 import {
   type MouseEvent,
+  type ReactElement,
+  type ReactNode,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { flushSync } from "react-dom";
+import { resolveLocale } from "../i18n/locales";
 import { readClipboard } from "../input/clipboard";
-import { type Command, globalCommandFor } from "../ui/shortcuts";
 import { EditorProvider, useEditorState } from "./editor-context";
-import { EditorHeader } from "./editor-header";
 import { EditorMessages } from "./editor-messages";
 import { createEditorStore, type EditorStore } from "./editor-store";
 import { EditorWorkspace } from "./editor-workspace";
-import { errorKey, useTranslation } from "./i18n";
+import { errorKey, savedLocale, setLocale, useTranslation } from "./i18n";
 import { ImageInput } from "./image-input";
 import { LeaveConfirmDialog } from "./leave-confirm-dialog";
+import { type Command, globalCommandFor } from "./shortcuts";
 import "./app.css";
+import "./style.css";
 
 function runCommand(editor: EditorStore, command: Command): void {
   switch (command) {
@@ -58,7 +61,15 @@ function hasFiles(event: DragEvent): boolean {
   return event.dataTransfer?.types.includes("Files") ?? false;
 }
 
-function Layout({ editor }: { editor: EditorStore }) {
+function Layout({
+  editor,
+  direct,
+  header,
+}: {
+  editor: EditorStore;
+  direct: boolean;
+  header: BlurEditorProps["header"];
+}) {
   const { t, locale } = useTranslation();
   const { hasImage, loading, error, notice, canUndo } = useEditorState();
   const [canvas, setCanvas] = useState<HTMLCanvasElement | null>(null);
@@ -202,8 +213,6 @@ function Layout({ editor }: { editor: EditorStore }) {
     flushSync(() => setLeaveFrom(null));
     logo?.focus();
   }
-  const header = <EditorHeader onLogoClick={onLogoClick} />;
-  const topbar = document.getElementById("topbar");
 
   return (
     <div
@@ -211,11 +220,11 @@ function Layout({ editor }: { editor: EditorStore }) {
       className={`layout editor-app${hasImage ? " editing" : ""}`}
       lang={locale}
     >
-      {/* On the page the header sits above the hero, outside the app's column; with an image open it joins the editor. */}
-      {hasImage || !topbar ? header : createPortal(header, topbar)}
+      {header?.({ hasImage, onLogoClick })}
 
       {!hasImage && (
         <ImageInput
+          direct={direct}
           loading={loading}
           onFile={openFile}
           onUrl={openUrl}
@@ -235,6 +244,7 @@ function Layout({ editor }: { editor: EditorStore }) {
           input={
             <ImageInput
               compact
+              direct={direct}
               loading={loading}
               onFile={openFile}
               onUrl={openUrl}
@@ -260,12 +270,31 @@ function Layout({ editor }: { editor: EditorStore }) {
   );
 }
 
-export function App({ proxyUrl }: { proxyUrl: string }) {
+export interface BlurEditorHeaderSlot {
+  hasImage: boolean;
+  onLogoClick: (event: MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export interface BlurEditorProps {
+  /** Endpoint that fetches a link the image's own site refuses to share. Without it a link is fetched only directly. */
+  proxyUrl?: string;
+  /** Site chrome drawn above the editor. Give `onLogoClick` to the logo link so leaving asks first. */
+  header?: (slot: BlurEditorHeaderSlot) => ReactNode;
+}
+
+export function BlurEditor({
+  proxyUrl,
+  header,
+}: BlurEditorProps): ReactElement {
   const [editor] = useState(() => createEditorStore(proxyUrl));
+
+  useEffect(() => {
+    void setLocale(resolveLocale(savedLocale(), navigator.languages));
+  }, []);
 
   return (
     <EditorProvider store={editor}>
-      <Layout editor={editor} />
+      <Layout editor={editor} direct={!proxyUrl} header={header} />
     </EditorProvider>
   );
 }
