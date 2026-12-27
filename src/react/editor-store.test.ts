@@ -30,6 +30,7 @@ vi.mock("../export/download", async (original) => ({
   downloadBlob: mocks.downloadBlob,
 }));
 
+import { speedStrength } from "../core/pincel";
 import { CodedError } from "../errors";
 import { createEditorStore } from "./editor-store";
 
@@ -365,6 +366,162 @@ describe("the whole-image checkbox", () => {
     await editor.open(blob, "second.png");
 
     expect(editor.state().wholeImageArmed).toBe(false);
+  });
+});
+
+describe("painting", () => {
+  beforeEach(() => mocks.decodeImage.mockResolvedValue(decoded()));
+
+  function rendered() {
+    return mocks.renderer.render.mock.lastCall?.[0] ?? [];
+  }
+
+  it("ignores a stroke while no image is open", () => {
+    const editor = useEditor();
+
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+    editor.extendStroke({ x: 2, y: 2 });
+    editor.endStroke();
+
+    expect(mocks.renderer.render).not.toHaveBeenCalled();
+    expect(editor.state().canUndo).toBe(false);
+  });
+
+  it("paints a hard solid stroke by default", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.updateSettings({ effect: "pixelate", intensity: 70 });
+
+    editor.beginStroke({ x: 1, y: 1 }, 12);
+    editor.extendStroke({ x: 4, y: 4 }, 16);
+    editor.endStroke();
+
+    expect(rendered()).toEqual([
+      {
+        kind: "effect",
+        settings: { effect: "pixelate", intensity: 70, angle: 0 },
+        mask: [
+          {
+            diameter: 12,
+            points: [
+              { x: 1, y: 1 },
+              { x: 4, y: 4 },
+            ],
+          },
+        ],
+      },
+    ]);
+    expect(editor.state().canUndo).toBe(true);
+  });
+
+  it("paints a Pincel stroke whose strength follows the pointer speed", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.update({ applicator: "brush" });
+
+    editor.beginStroke({ x: 0, y: 0 }, 10, 100);
+    editor.extendStroke({ x: 30, y: 40 }, 150);
+    editor.extendStroke({ x: 30, y: 40 }, 200);
+    editor.endStroke();
+
+    const stroke = rendered()[0]?.mask[0];
+    expect(stroke.pincel).toBe(true);
+    expect(stroke.softness).toBeUndefined();
+    expect(stroke.points).toHaveLength(3);
+    expect(stroke.strength).toEqual([1, speedStrength(50, 50), 1]);
+  });
+
+  it("paints a spray stroke with the softness slider as a fraction", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.update({ applicator: "spray", softness: 30 });
+
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+    editor.endStroke();
+
+    const stroke = rendered()[0]?.mask[0];
+    expect(stroke.softness).toBe(0.3);
+    expect(stroke.pincel).toBeUndefined();
+    expect(stroke.strength).toBeUndefined();
+  });
+
+  it("keeps the settings a stroke was painted with when they change afterwards", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+    editor.endStroke();
+
+    editor.updateSettings({ intensity: 90 });
+    editor.update({ softness: 80 });
+
+    const operation = rendered()[0];
+    expect(operation?.settings.intensity).toBe(50);
+    expect(operation?.mask[0].softness).toBeUndefined();
+  });
+
+  it("does not merge strokes of different applicators into one mask", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+    editor.endStroke();
+    editor.update({ applicator: "spray" });
+    editor.beginStroke({ x: 2, y: 2 }, 10);
+    editor.endStroke();
+    editor.update({ applicator: "brush" });
+    editor.beginStroke({ x: 3, y: 3 }, 10);
+    editor.endStroke();
+
+    expect(rendered()).toHaveLength(3);
+  });
+
+  it("restores the original pixels with the eraser whatever the applicator", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.update({ applicator: "spray" });
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+    editor.endStroke();
+
+    editor.update({ tool: "eraser" });
+    editor.beginStroke({ x: 2, y: 2 }, 20);
+    editor.extendStroke({ x: 3, y: 3 }, 16);
+    editor.endStroke();
+
+    const operations = rendered();
+    expect(operations).toHaveLength(2);
+    expect(operations[1]).toEqual({
+      kind: "restore",
+      mask: [
+        {
+          diameter: 20,
+          points: [
+            { x: 2, y: 2 },
+            { x: 3, y: 3 },
+          ],
+        },
+      ],
+    });
+  });
+
+  it("ignores points after the stroke ended", async () => {
+    const editor = useEditor();
+    await editor.open(blob, "edge.png");
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+    editor.endStroke();
+
+    editor.extendStroke({ x: 5, y: 5 });
+    editor.endStroke();
+
+    expect(rendered()[0]?.mask[0].points).toEqual([{ x: 1, y: 1 }]);
+  });
+
+  it("keeps the whole-image checkbox armed through a stroke that never starts", async () => {
+    const editor = useEditor();
+    editor.update({ wholeImageArmed: true });
+
+    editor.beginStroke({ x: 1, y: 1 }, 10);
+
+    expect(editor.state().wholeImageArmed).toBe(true);
   });
 });
 
