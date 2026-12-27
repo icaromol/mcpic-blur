@@ -6,6 +6,9 @@
       "includes": ["**/*.vue"],
       "linter": {
         "rules": {
+          "correctness": {
+            "useHookAtTopLevel": "off"
+          },
           "style": {
             "useFilenamingConvention": {
               "level": "error",
@@ -113,7 +116,7 @@
       }
     },
     {
-      "includes": ["src/ui/**"],
+      "includes": ["src/ui/**", "src/react/**"],
       "linter": {
         "rules": {
           "style": {

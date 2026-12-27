@@ -4,20 +4,35 @@ import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vitest/config";
 import { pageHeaders } from "./security-headers.ts";
 
+const react = process.env.BLUR_UI === "react";
+
 export default defineConfig({
   plugins: [
     vue(),
-    // Compiles the message files at build time, so the bundle ships vue-i18n's runtime
-    // without its message compiler. Also sets the __VUE_I18N_*__ feature flags.
-    VueI18nPlugin({
-      include: [
-        fileURLToPath(new URL("./src/i18n/messages/**", import.meta.url)),
-      ],
-      runtimeOnly: true,
-      dropMessageCompiler: true,
-      compositionOnly: true,
-      fullInstall: false,
-    }),
+    ...(react
+      ? [
+          {
+            name: "blur-react-entry",
+            transformIndexHtml: {
+              order: "pre" as const,
+              handler: (html: string) =>
+                html.replace("/src/main.ts", "/src/react/main.tsx"),
+            },
+          },
+        ]
+      : [
+          // Compiles the message files at build time, so the bundle ships vue-i18n's runtime
+          // without its message compiler. Also sets the __VUE_I18N_*__ feature flags.
+          VueI18nPlugin({
+            include: [
+              fileURLToPath(new URL("./src/i18n/messages/**", import.meta.url)),
+            ],
+            runtimeOnly: true,
+            dropMessageCompiler: true,
+            compositionOnly: true,
+            fullInstall: false,
+          }),
+        ]),
   ],
   // jSquash loads its WebAssembly with import.meta.url, which pre-bundling would break.
   optimizeDeps: { exclude: ["@jsquash/webp"] },

@@ -1,0 +1,144 @@
+.editor-workspace .whole-image {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.editor-workspace .whole-image input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.editor-workspace .whole-image input:disabled {
+  cursor: not-allowed;
+}
+
+.workspace.editor-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+
+.editor-workspace .rail {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  background: var(--surface);
+}
+
+.editor-workspace .stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px 16px 8px;
+}
+
+.editor-workspace .frame {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.editor-workspace .bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.editor-workspace .history {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.editor-workspace .panel {
+  display: grid;
+  gap: 12px;
+  padding: 8px 16px 24px;
+}
+
+.editor-workspace .col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 12px;
+}
+
+.editor-workspace .part {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+@media (min-width: 720px) {
+  .workspace.editor-workspace {
+    grid-template-columns: 88px minmax(0, 1fr);
+  }
+
+  .editor-workspace .rail {
+    grid-row: 1 / span 2;
+    padding: 16px 6px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 12px 0 0 12px;
+  }
+
+  .editor-workspace .stage {
+    padding: 16px 16px 8px;
+  }
+
+  .editor-workspace .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+@media (min-width: 1100px) {
+  .workspace.editor-workspace {
+    grid-template-columns: 96px minmax(0, 1fr) 320px;
+  }
+
+  .editor-workspace .rail {
+    grid-row: auto;
+  }
+
+  .editor-workspace .stage {
+    padding: 24px 24px 16px;
+  }
+
+  .editor-workspace .panel {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: calc(100vh - 32px);
+    padding: 16px;
+    border-left: 1px solid var(--line);
+    border-radius: 0 12px 12px 0;
+    background: var(--surface);
+    overflow-y: auto;
+  }
+
+  .editor-workspace .col {
+    gap: 12px;
+  }
+
+  .editor-workspace .part {
+    padding: 12px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+  }
+}

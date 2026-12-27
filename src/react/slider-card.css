@@ -1,0 +1,31 @@
+.field.slider-card {
+  display: grid;
+  gap: 8px;
+}
+
+.slider-card .field-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-card .field-head label {
+  font-weight: 600;
+}
+
+.slider-card .field-head output {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-card .field-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--text-muted);
+}
+
+.slider-card input {
+  width: 100%;
+  min-height: 24px;
+  accent-color: var(--accent);
+}

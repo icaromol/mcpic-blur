@@ -1,0 +1,44 @@
+.zoom.zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.zoom-controls .zoom-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.zoom-controls .percent {
+  min-width: 3.6em;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.zoom-controls .preset {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+.zoom-controls .preset .app-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (pointer: coarse), (max-width: 719px) {
+  .zoom-controls .preset {
+    min-height: 44px;
+  }
+}

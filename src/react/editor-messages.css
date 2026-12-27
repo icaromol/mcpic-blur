@@ -1,0 +1,20 @@
+.messages.editor-messages {
+  display: grid;
+  gap: 12px;
+}
+
+.editor-messages .message {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+}
+
+.editor-messages .error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.editor-messages .notice {
+  background: var(--notice-bg);
+  color: var(--text);
+}
