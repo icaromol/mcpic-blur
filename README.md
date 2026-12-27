@@ -186,11 +186,17 @@ createRoot(document.getElementById("root")).render(<BlurEditor />);
 
 - `proxyUrl` (optional): an endpoint like the site's `/api/image` that fetches a link the image's own site won't share across origins. Without it a link is fetched only directly and fails with "The image couldn't be loaded from that link." when the site doesn't allow cross-origin reads, so a link depends on the image server sending CORS headers. The notice under the link field then says that links load straight from their own site.
 - `header` (optional): a function that returns the site chrome (logo, theme, language) drawn above the editor. It receives `{ hasImage, onLogoClick }`; give `onLogoClick` to your logo link and the editor asks before leaving a page with edits. Nothing is drawn by default.
+- `locale` (optional): `"en"` or `"pt-BR"`, the language of that editor. It doesn't change the saved choice or another editor on the page. The English text shows until the Portuguese file loads, and stays if it can't. Without it the editor follows the saved choice, then the browser's languages.
+- `linkErrorMessage` (optional): text shown instead of "The image couldn't be loaded from that link.", for example to tell people to download the file and open it. It is used as given in every language, so pass it in the one you want. Other errors keep their own messages.
+
+```jsx
+<BlurEditor locale="pt-BR" linkErrorMessage="Baixe o arquivo e abra ele aqui." />
+```
 
 What the host page needs:
 
 - A Content-Security-Policy that allows `'wasm-unsafe-eval'` in `script-src` (the WebP encoder, only in browsers that can't encode WebP natively) and `blob:` in `img-src`. PixiJS runs without `unsafe-eval`. [`security-headers.ts`](security-headers.ts) is the policy the site ships and tests against; add `connect-src https:` so links can load directly.
-- Light and dark colors follow the `dark` class on the page's `<html>`; the editor does not set it. The language follows the saved choice, then the browser's languages.
+- Light and dark colors follow the `dark` class on the page's `<html>`; the editor does not set it. Without `locale`, the language follows the saved choice, then the browser's languages.
 
 ## Development
 

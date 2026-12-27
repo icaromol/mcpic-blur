@@ -26,5 +26,9 @@ export function useEditorStore(): EditorStore {
 
 export function useEditorState(): EditorState {
   const store = useEditorStore();
-  return useSyncExternalStore(store.subscribe, store.getSnapshot);
+  return useSyncExternalStore(
+    store.subscribe,
+    store.getSnapshot,
+    store.getSnapshot,
+  );
 }

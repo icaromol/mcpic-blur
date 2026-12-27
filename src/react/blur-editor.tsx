@@ -14,7 +14,14 @@ import { EditorProvider, useEditorState } from "./editor-context";
 import { EditorMessages } from "./editor-messages";
 import { createEditorStore, type EditorStore } from "./editor-store";
 import { EditorWorkspace } from "./editor-workspace";
-import { errorKey, savedLocale, setLocale, useTranslation } from "./i18n";
+import {
+  errorKey,
+  LocaleContext,
+  preloadLocale,
+  savedLocale,
+  setLocale,
+  useTranslation,
+} from "./i18n";
 import { ImageInput } from "./image-input";
 import { LeaveConfirmDialog } from "./leave-confirm-dialog";
 import { type Command, globalCommandFor } from "./shortcuts";
@@ -65,10 +72,12 @@ function Layout({
   editor,
   direct,
   header,
+  linkErrorMessage,
 }: {
   editor: EditorStore;
   direct: boolean;
   header: BlurEditorProps["header"];
+  linkErrorMessage: BlurEditorProps["linkErrorMessage"];
 }) {
   const { t, locale } = useTranslation();
   const { hasImage, loading, error, notice, canUndo } = useEditorState();
@@ -79,7 +88,9 @@ function Layout({
   const [revealed, setRevealed] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const opening = useRef(0);
-  const errorText = error ? t(errorKey(error)) : "";
+  const errorText =
+    (error === "load_failed" && linkErrorMessage) ||
+    (error ? t(errorKey(error)) : "");
 
   // Escape closes a tooltip that is showing; moving the pointer or the focus brings tooltips back (WCAG 1.4.13).
   // The page-level header is rendered outside the layout, so the switch lives on the body.
@@ -280,21 +291,35 @@ export interface BlurEditorProps {
   proxyUrl?: string;
   /** Site chrome drawn above the editor. Give `onLogoClick` to the logo link so leaving asks first. */
   header?: (slot: BlurEditorHeaderSlot) => ReactNode;
+  /** Language of this editor. Without it the saved choice, then the browser's languages, decide. */
+  locale?: "en" | "pt-BR";
+  /** Replaces the message shown when an image can't be loaded from a link. */
+  linkErrorMessage?: string;
 }
 
 export function BlurEditor({
   proxyUrl,
   header,
+  locale,
+  linkErrorMessage,
 }: BlurEditorProps): ReactElement {
   const [editor] = useState(() => createEditorStore(proxyUrl));
 
   useEffect(() => {
-    void setLocale(resolveLocale(savedLocale(), navigator.languages));
-  }, []);
+    if (locale) void preloadLocale(locale);
+    else void setLocale(resolveLocale(savedLocale(), navigator.languages));
+  }, [locale]);
 
   return (
-    <EditorProvider store={editor}>
-      <Layout editor={editor} direct={!proxyUrl} header={header} />
-    </EditorProvider>
+    <LocaleContext value={locale}>
+      <EditorProvider store={editor}>
+        <Layout
+          editor={editor}
+          direct={!proxyUrl}
+          header={header}
+          linkErrorMessage={linkErrorMessage}
+        />
+      </EditorProvider>
+    </LocaleContext>
   );
 }
