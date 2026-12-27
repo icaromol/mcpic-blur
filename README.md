@@ -1,5 +1,7 @@
 # Blur My Image
 
+**Website:** [blur.mcpic.app](https://blur.mcpic.app)
+
 <p><a href="https://github.com/icaromol/mcpic"><img src="https://raw.githubusercontent.com/icaromol/mcpic/main/brand/icon-48.png" alt="" width="20" height="20"></a> Part of <a href="https://github.com/icaromol/mcpic">mcpic</a>, free image tools for AI agents.</p>
 
 Blur an image in your browser. Load it, blur all of it or paint over the parts you want hidden, download it. Free, no account, no watermark. Image files you open, drop or paste never leave your device.
