@@ -583,6 +583,64 @@ describe("download", () => {
     );
   });
 
+  it.each([
+    ["png", "photo-blurred.png"],
+    ["jpg", "photo-blurred.jpg"],
+    ["jpeg", "photo-blurred.jpeg"],
+    ["webp", "photo-blurred.webp"],
+  ] as const)("saves %s as %s", async (format, fileName) => {
+    mocks.decodeImage.mockResolvedValue(decoded());
+    const encoded = new Blob(["encoded"]);
+    mocks.encodeImage.mockResolvedValue(encoded);
+    const editor = useEditor();
+    await editor.open(blob, "photo.heic");
+    editor.update({ format });
+
+    await editor.download();
+
+    expect(mocks.encodeImage).toHaveBeenCalledWith(expect.anything(), format);
+    expect(mocks.downloadBlob).toHaveBeenCalledWith(encoded, fileName);
+  });
+
+  it("ignores a download while no image is open", async () => {
+    const editor = useEditor();
+    await editor.start();
+
+    await editor.download();
+
+    expect(mocks.encodeImage).not.toHaveBeenCalled();
+    expect(mocks.downloadBlob).not.toHaveBeenCalled();
+    expect(editor.state().error).toBe("");
+  });
+
+  it("shows the error and saves nothing when the export fails, then clears it on the next try", async () => {
+    mocks.decodeImage.mockResolvedValue(decoded());
+    mocks.encodeImage.mockRejectedValueOnce(new CodedError("export_failed"));
+    const editor = useEditor();
+    await editor.open(blob, "photo.png");
+
+    await editor.download();
+    expect(editor.state().error).toBe("export_failed");
+    expect(mocks.downloadBlob).not.toHaveBeenCalled();
+
+    mocks.encodeImage.mockResolvedValueOnce(new Blob(["encoded"]));
+    await editor.download();
+    expect(editor.state().error).toBe("");
+    expect(mocks.downloadBlob).toHaveBeenCalledOnce();
+  });
+
+  it("reports an unexpected failure as unknown", async () => {
+    mocks.decodeImage.mockResolvedValue(decoded());
+    mocks.encodeImage.mockRejectedValueOnce(new Error("boom"));
+    const editor = useEditor();
+    await editor.open(blob, "photo.png");
+
+    await editor.download();
+
+    expect(editor.state().error).toBe("unknown");
+    expect(mocks.downloadBlob).not.toHaveBeenCalled();
+  });
+
   it("refuses while the WebGL context is lost and downloads again after", async () => {
     mocks.decodeImage.mockResolvedValue(decoded());
     mocks.encodeImage.mockResolvedValue(new Blob(["encoded"]));
