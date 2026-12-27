@@ -1,4 +1,10 @@
-import { useSyncExternalStore } from "react";
+import {
+  type Context,
+  createContext,
+  useContext,
+  useMemo,
+  useSyncExternalStore,
+} from "react";
 import { DEFAULT_LOCALE, type Locale } from "../i18n/locales";
 import en from "../i18n/messages/en.json";
 
@@ -25,10 +31,30 @@ const loaders = import.meta.glob<{ default: MessageSchema }>([
   "!../i18n/messages/en.json",
 ]);
 
+function notify(): void {
+  for (const listener of listeners) listener();
+}
+
 async function loadLocale(locale: Locale): Promise<void> {
   if (catalogs.has(locale)) return;
   const load = loaders[`../i18n/messages/${locale}.json`];
-  if (load) catalogs.set(locale, (await load()).default);
+  if (!load) return;
+  catalogs.set(locale, (await load()).default);
+  notify();
+}
+
+/** The language one editor is pinned to. Without it the editor follows the page's language. */
+export const LocaleContext: Context<Locale | undefined> = createContext<
+  Locale | undefined
+>(undefined);
+
+// Fetches a pinned language without touching the page's. A file that fails to load leaves English.
+export async function preloadLocale(locale: Locale): Promise<void> {
+  try {
+    await loadLocale(locale);
+  } catch {
+    // The editor still mounts, in English.
+  }
 }
 
 let latestSelection = 0;
@@ -45,7 +71,7 @@ export async function setLocale(locale: Locale): Promise<boolean> {
   if (selection !== latestSelection) return false;
   if (current !== locale) {
     current = locale;
-    for (const listener of listeners) listener();
+    notify();
   }
   return true;
 }
@@ -87,15 +113,27 @@ function lookup(locale: string, key: string): string | undefined {
   return typeof node === "string" ? node : undefined;
 }
 
-export function t(key: MessageKey, named?: Record<string, unknown>): string {
-  const message = lookup(current, key) ?? lookup(DEFAULT_LOCALE, key) ?? key;
+function translate(
+  locale: Locale,
+  key: MessageKey,
+  named?: Record<string, unknown>,
+): string {
+  const message = lookup(locale, key) ?? lookup(DEFAULT_LOCALE, key) ?? key;
   return message.replace(/\{(\w+)\}/g, (_, name: string) =>
     String(named?.[name] ?? ""),
   );
 }
 
+function formatNumber(locale: Locale, value: number): string {
+  return new Intl.NumberFormat(locale).format(value);
+}
+
+export function t(key: MessageKey, named?: Record<string, unknown>): string {
+  return translate(current, key, named);
+}
+
 export function n(value: number): string {
-  return new Intl.NumberFormat(current).format(value);
+  return formatNumber(current, value);
 }
 
 function subscribe(listener: () => void): () => void {
@@ -108,6 +146,20 @@ export function useTranslation(): {
   n: typeof n;
   locale: Locale;
 } {
-  const locale = useSyncExternalStore(subscribe, currentLocale);
-  return { t, n, locale };
+  const pinned = useContext(LocaleContext);
+  // English until the pinned language's file arrives, so `lang` matches the text on screen.
+  const snapshot = () => {
+    if (!pinned) return current;
+    return catalogs.has(pinned) ? pinned : DEFAULT_LOCALE;
+  };
+  const locale = useSyncExternalStore(subscribe, snapshot, snapshot);
+  return useMemo(
+    () => ({
+      t: (key: MessageKey, named?: Record<string, unknown>) =>
+        translate(locale, key, named),
+      n: (value: number) => formatNumber(locale, value),
+      locale,
+    }),
+    [locale],
+  );
 }
