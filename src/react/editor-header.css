@@ -1,0 +1,87 @@
+.top.editor-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+/* The wordmark is a static file in public/, drawn in the text color so it follows the theme. It shrinks to the brand's 120 px minimum. */
+.editor-header .logo {
+  flex: 0 1 187px;
+  min-width: 120px;
+  aspect-ratio: 187 / 22;
+  margin-right: auto;
+  background: var(--text);
+  mask: url("/logo-horizontal.svg") center / contain no-repeat;
+}
+
+.editor-header .github {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: var(--text);
+}
+
+.editor-header .github[data-tip]::after {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+
+.editor-header .github svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+@media (hover: hover) {
+  .editor-header .github:hover {
+    background: var(--bg);
+  }
+}
+
+@media (pointer: coarse), (max-width: 719px) {
+  .editor-header .github {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (pointer: coarse) {
+  .editor-header .logo {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 719px) {
+  .top.editor-header {
+    min-height: 56px;
+    padding: 0 8px 0 16px;
+    gap: 4px;
+  }
+
+  .editor-header .logo {
+    flex-basis: 144px;
+  }
+}
+
+@media (max-width: 359px) {
+  .top.editor-header {
+    gap: 0;
+    padding: 0 4px 0 12px;
+  }
+}
+
+@media (forced-colors: active) {
+  .editor-header .logo {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

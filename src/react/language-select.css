@@ -1,0 +1,18 @@
+.language.language-select {
+  display: flex;
+}
+
+.language-select select {
+  appearance: none;
+  min-width: 36px;
+  padding: 6px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+@media (pointer: coarse), (max-width: 719px) {
+  .language-select select {
+    min-width: 44px;
+  }
+}

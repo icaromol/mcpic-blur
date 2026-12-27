@@ -3,22 +3,6 @@
   "extends": ["@mcpic/config/biome"],
   "overrides": [
     {
-      "includes": ["**/*.vue"],
-      "linter": {
-        "rules": {
-          "style": {
-            "useFilenamingConvention": {
-              "level": "error",
-              "options": {
-                "filenameCases": ["PascalCase"],
-                "requireAscii": true
-              }
-            }
-          }
-        }
-      }
-    },
-    {
       "includes": ["src/**", "!src/mcp/**"],
       "linter": {
         "rules": {
@@ -39,8 +23,6 @@
                 "patterns": [
                   {
                     "group": [
-                      "vue",
-                      "vue-i18n",
                       "pixi.js",
                       "pixi.js/**",
                       "pixi-filters",
@@ -50,7 +32,6 @@
                       "**/mcp/**",
                       "@napi-rs/**",
                       "**/browser/**",
-                      "**/ui/**",
                       "**/input/**",
                       "**/export/**"
                     ],
@@ -73,7 +54,12 @@
               "options": {
                 "patterns": [
                   {
-                    "group": ["vue", "**/ui/**", "**/input/**", "**/export/**"],
+                    "group": [
+                      "react",
+                      "**/react/**",
+                      "**/input/**",
+                      "**/export/**"
+                    ],
                     "message": "The browser adapter renders operations; it must not depend on the UI, input or export layers."
                   }
                 ]
@@ -94,16 +80,16 @@
                 "patterns": [
                   {
                     "group": [
-                      "vue",
+                      "react",
                       "pixi.js",
                       "pixi.js/**",
                       "pixi-filters",
                       "**/core/**",
                       "!**/core/image-size",
                       "**/browser/**",
-                      "**/ui/**"
+                      "**/react/**"
                     ],
-                    "message": "Input and export are plain browser code: no Vue, no PixiJS, no engine."
+                    "message": "Input and export are plain browser code: no React, no PixiJS, no engine."
                   }
                 ]
               }
@@ -113,7 +99,7 @@
       }
     },
     {
-      "includes": ["src/ui/**"],
+      "includes": ["src/react/**"],
       "linter": {
         "rules": {
           "style": {
@@ -201,7 +187,7 @@
       }
     },
     {
-      "includes": ["src/ui/landing.css"],
+      "includes": ["src/react/landing.css"],
       "linter": {
         "rules": {
           "style": {

@@ -1,0 +1,10 @@
+{
+  "extends": "@mcpic/config/tsconfig/react.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.react.tsbuildinfo",
+    "types": ["vite/client"],
+    "resolveJsonModule": true,
+    "isolatedDeclarations": false
+  },
+  "include": ["src/react/**/*"]
+}

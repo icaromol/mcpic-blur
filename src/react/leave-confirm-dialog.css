@@ -1,0 +1,48 @@
+.leave {
+  width: min(100% - 32px, 420px);
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.leave::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+
+.leave h2 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.leave p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.leave .actions {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.leave .stay {
+  min-height: 44px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.leave .discard {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-decoration: underline;
+}
+
+.leave .discard:hover {
+  color: var(--text);
+}

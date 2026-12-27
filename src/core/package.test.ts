@@ -7,7 +7,14 @@ test("every module of the package loads in Node without a DOM", async () => {
   expect(typeof document).toBe("undefined");
   expect(typeof window).toBe("undefined");
 
-  for (const entry of Object.values(manifest.exports)) {
+  // The React entries are built by Vite and checked by scripts/check-react-export.mjs.
+  const {
+    "./react": _react,
+    "./react/style.css": _style,
+    ...engine
+  } = manifest.exports;
+
+  for (const entry of Object.values(engine)) {
     const source = entry.default
       .replace("./dist-core/", "../")
       .replace(/\.js$/, ".ts");

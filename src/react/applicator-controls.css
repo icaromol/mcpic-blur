@@ -1,0 +1,38 @@
+.applicator-controls .applicators {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.applicator-controls .applicator {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.applicator-controls .applicator.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  box-shadow: inset 0 0 0 0.5px var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.applicator-controls .applicator input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.applicator-controls .applicator:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

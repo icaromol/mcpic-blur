@@ -16,6 +16,6 @@ staged=$(git -C "$root" diff --cached --name-only --diff-filter=ACMR)
 if [ -n "$staged" ]; then
   echo "$staged" | tr '\n' '\0' | xargs -0 "$root/node_modules/.bin/biome" check --no-errors-on-unmatched --files-ignore-unknown=true
 fi
-if echo "$staged" | grep -qE '\.(ts|mts|cts|vue)$|(^|/)(package\.json|tsconfig[^/]*\.json)$'; then
-  "$root/node_modules/.bin/vue-tsc" --build
+if echo "$staged" | grep -qE '\.(ts|tsx|mts|cts)$|(^|/)(package\.json|tsconfig[^/]*\.json)$'; then
+  node "$root/node_modules/typescript7/bin/tsc" --build
 fi
