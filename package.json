@@ -1,10 +1,11 @@
 {
   "name": "@mcpic/blur",
   "version": "0.11.1",
-  "description": "Blur, pixelate and motion-blur image files on your own machine: the Blur My Image engine and an MCP tool.",
+  "description": "Blur, pixelate and motion-blur image files on your own machine: the Blur My Image engine and the `blur` MCP tool.",
   "keywords": [
     "blur",
     "pixelate",
+    "mosaic",
     "motion-blur",
     "image",
     "image-processing",
@@ -12,7 +13,7 @@
     "mcp",
     "model-context-protocol"
   ],
-  "homepage": "https://blurmyimage.vercel.app",
+  "homepage": "https://blur.mcpic.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/icaromol/mcpic-blur.git"

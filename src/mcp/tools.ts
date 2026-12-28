@@ -187,13 +187,15 @@ async function applyToFile(args: Record<string, unknown>): Promise<ToolResult> {
 
 export const tools: ToolDefinition[] = [
   {
-    name: "blur_apply",
+    name: "blur",
     title: "Blur or pixelate an image",
     description:
       "Applies a gaussian blur, pixelation or motion blur to a local image file, on this machine: " +
-      "to one rectangle (x, y, width, height) or to the whole image. Writes a new file next to the image " +
+      "to one rectangle (x, y, width, height) or to the whole image. " +
+      'Use it to blur, pixelate or mosaic an image; "mosaic" is what photo editors call the pixelate effect. ' +
+      "Writes a new file next to the image " +
       "(or to output_path) without metadata. The image is read from disk and is not sent anywhere. " +
-      "This is not redaction: blurred or pixelated text can sometimes be recovered.",
+      "This is a visual blur, not redaction: blurred or pixelated content may be recoverable.",
     inputSchema: {
       type: "object",
       properties: {
