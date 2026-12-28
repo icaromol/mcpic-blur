@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 (2026-12-28)
+
+### Features
+
+* **react:** add the React editor, exported as `@mcpic/blur/react` (react and react-dom are optional peer dependencies)
+
+### Bug Fixes
+
+* apply the PNG eXIf orientation before blurring, and fail instead of reporting success when it cannot be read safely
+
 ## [0.11.0](https://github.com/icaromol/blur-my-image-online-and-free/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
