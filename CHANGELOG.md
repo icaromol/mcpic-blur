@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0 (2026-12-28)
+
+### ⚠ BREAKING CHANGES
+
+* the MCP tool `blur_apply` is now `blur`, with no alias
+
 ## 0.12.0 (2026-12-28)
 
 ### Features
