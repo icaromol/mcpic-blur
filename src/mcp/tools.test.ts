@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { createCanvas } from "@napi-rs/canvas";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { decodeImage } from "./image-file.ts";
+import { storedAs, tiff, unreliablePngs, withExif } from "./png-fixtures.ts";
 import { tools } from "./tools.ts";
 
 let directory = "";
@@ -174,6 +175,66 @@ describe("blur_apply", () => {
     });
     const out = await readFile(join(directory, "phone-blurred.jpg"));
     expect(out.includes("Exif")).toBe(false);
+  });
+
+  it.each([1, 2, 3, 4, 5, 6, 7, 8])(
+    "blurs the region as displayed in a PNG with orientation %i",
+    async (orientation) => {
+      // A red corner makes every orientation differ from the others.
+      const canvas = checker();
+      const context = canvas.getContext("2d");
+      context.fillStyle = "#f00";
+      context.fillRect(0, 0, 20, 12);
+      const upright = await canvas.encode("png");
+      const files = {
+        plain: upright,
+        tagged: withExif(
+          await storedAs(upright, orientation),
+          tiff(orientation),
+        ),
+      };
+      const results = [];
+      for (const [name, bytes] of Object.entries(files)) {
+        const source = join(directory, `${name}-${orientation}.png`);
+        const output_path = join(directory, `${name}-${orientation}-out.png`);
+        await writeFile(source, bytes);
+        const result = await run({
+          path: source,
+          effect: "pixelate",
+          x: 45,
+          y: 5,
+          width: 30,
+          height: 20,
+          output_path,
+        });
+        expect(result.isError).toBeUndefined();
+        results.push(await pixels(output_path));
+      }
+      expect(results[1]).toEqual(results[0]);
+    },
+  );
+
+  it("refuses a PNG whose orientation is not certain", async () => {
+    const output_path = join(directory, "unsure-out.png");
+    for (const [name, bytes] of unreliablePngs(await readFile(png))) {
+      const source = join(directory, "unsure.png");
+      await writeFile(source, bytes);
+      const result = await run({
+        path: source,
+        effect: "gaussian",
+        output_path,
+      });
+      expect(result.isError, name).toBe(true);
+      expect(result.content[0]?.text, name).toContain("Could not process");
+    }
+    await expect(readFile(output_path)).rejects.toThrow();
+  });
+
+  it("accepts an upright tag wherever it is", async () => {
+    const source = join(directory, "upright-after.png");
+    await writeFile(source, withExif(await readFile(png), tiff(1), "IEND"));
+    const result = await run({ path: source, effect: "gaussian" });
+    expect(result.isError).toBeUndefined();
   });
 
   it("flattens transparency onto white for JPEG", async () => {

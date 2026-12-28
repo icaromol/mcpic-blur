@@ -2,6 +2,7 @@
 // createImageBitmap and canvas.toBlob.
 import { createCanvas, loadImage } from "@napi-rs/canvas";
 import type { RasterImage } from "../core/raster.ts";
+import { drawUpright } from "./png-orientation.ts";
 
 export const MAX_PIXELS = 100_000_000;
 // The quality the web app exports with (src/export/encode.ts).
@@ -12,13 +13,13 @@ export type OutputFormat = "png" | "jpeg" | "webp";
 // EXIF orientation is applied, and an animation gives its first frame.
 export async function decodeImage(bytes: Buffer): Promise<RasterImage> {
   const image = await loadImage(bytes);
-  const { width, height } = image;
-  if (width * height > MAX_PIXELS)
+  if (image.width * image.height > MAX_PIXELS)
     throw new Error(
-      `${width}x${height} is over the ${MAX_PIXELS / 1_000_000} megapixel limit`,
+      `${image.width}x${image.height} is over the ${MAX_PIXELS / 1_000_000} megapixel limit`,
     );
-  const context = createCanvas(width, height).getContext("2d");
-  context.drawImage(image, 0, 0);
+  const canvas = drawUpright(bytes, image);
+  const { width, height } = canvas;
+  const context = canvas.getContext("2d");
   return {
     width,
     height,
