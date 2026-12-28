@@ -4,7 +4,9 @@ The web app renders with WebGL (`src/browser/`). `src/core/raster.ts` (`@mcpic/b
 
 ## The MCP tool
 
-`blur_apply` applies one effect to a rectangle, or to the whole image, of a local file.
+`blur` applies one effect to a rectangle, or to the whole image, of a local file. It covers pixelate (mosaic) too: pass `effect: "pixelate"`.
+
+`blur` is a visual blur, not redaction. Blurred and pixelated content may be recoverable, so do not use it to hide secrets or personal data.
 
 | Argument | Meaning |
 | --- | --- |

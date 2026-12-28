@@ -4,9 +4,11 @@
 
 <p><a href="https://github.com/icaromol/mcpic"><img src="https://raw.githubusercontent.com/icaromol/mcpic/main/brand/icon-48.png" alt="" width="20" height="20"></a> Part of <a href="https://github.com/icaromol/mcpic">mcpic</a>, free image tools for AI agents.</p>
 
+This repo is the engine and web app behind the `blur` tool of the [mcpic](https://mcpic.app) suite. It sits next to redaction (`mask`, [mcpic-mask](https://github.com/icaromol/mcpic-mask)), which covers secrets and personal data in screenshots.
+
 Blur an image in your browser. Load it, blur all of it or paint over the parts you want hidden, download it. Free, no account, no watermark. Image files you open, drop or paste never leave your device.
 
-> **Live:** https://blurmyimage.vercel.app. See the [latest release](https://github.com/icaromol/blur-my-image-online-and-free/releases/latest) for the current version. This README describes what the app does.
+> **Live:** https://blur.mcpic.app. See the [latest release](https://github.com/icaromol/mcpic-blur/releases/latest) for the current version. This README describes what the app does.
 
 ## What it does
 
@@ -36,7 +38,7 @@ Each stroke uses the effect type and intensity selected at the moment you paint 
 
 **3. Export it** at the original resolution, or at the downscaled size if the image was larger than the GPU limit (see [Large images](#how-it-works)). You choose the format from a list: PNG, JPG, JPEG or WebP. JPG and JPEG are the same format; the list sets the file extension. The file is named `<name>-blurred.<ext>`, where `<name>` is the original file name without its extension (for a link, the last part of the URL path; `image` if there is none).
 
-Three pages cover the most common jobs, each with the same editor on it: [blur a license plate](https://blurmyimage.vercel.app/blur-license-plate/), [blur text in a screenshot](https://blurmyimage.vercel.app/blur-text-in-screenshot/) and [blur a face](https://blurmyimage.vercel.app/blur-face-in-photo/). They are static HTML entries of the Vite build (`blur-license-plate/index.html` and its two siblings), and the home links them from "What people hide with it" and from its footer. `404.html` is the not-found page and `public/robots.txt` keeps crawlers off `/api/`.
+Three pages cover the most common jobs, each with the same editor on it: [blur a license plate](https://blur.mcpic.app/blur-license-plate/), [blur text in a screenshot](https://blur.mcpic.app/blur-text-in-screenshot/) and [blur a face](https://blur.mcpic.app/blur-face-in-photo/). They are static HTML entries of the Vite build (`blur-license-plate/index.html` and its two siblings), and the home links them from "What people hide with it" and from its footer. `404.html` is the not-found page and `public/robots.txt` keeps crawlers off `/api/`.
 
 That is the whole product. Features that don't serve those three steps go to the [backlog](#backlog) or get dropped.
 
@@ -155,13 +157,13 @@ The effects also run without a browser, as `@mcpic/blur`. It needs Node.js 24.
 npm install @mcpic/blur
 ```
 
-`@mcpic/blur/mcp` exports `tools`, the MCP tool definitions. They have no MCP SDK dependency, so register them in your own server or call one directly:
+`@mcpic/blur/mcp` exports `tools`, the MCP tool definitions. The tool is named `blur`. The definitions have no MCP SDK dependency, so register them in your own server or call one directly. The MCP server `@mcpic/mcp` will expose it as `blur` in a later release.
 
 ```js
 import { tools } from "@mcpic/blur/mcp";
 
-const [blurApply] = tools;
-const result = await blurApply.run({ path: "/absolute/path/shot.png", effect: "pixelate" });
+const [blur] = tools;
+const result = await blur.run({ path: "/absolute/path/shot.png", effect: "pixelate" });
 ```
 
 This writes `shot-blurred.png` next to the image. The arguments, limits and differences from the web app are in [docs/node-engine.md](docs/node-engine.md). Blur and pixelation are [not redaction](#blur-is-not-redaction).

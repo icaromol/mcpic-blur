@@ -11,8 +11,8 @@ let directory = "";
 let png = "";
 
 function run(args: Record<string, unknown>) {
-  const tool = tools.find(({ name }) => name === "blur_apply");
-  if (!tool) throw new Error("blur_apply is not exported");
+  const tool = tools.find(({ name }) => name === "blur");
+  if (!tool) throw new Error("blur is not exported");
   return tool.run(args);
 }
 
@@ -48,7 +48,20 @@ afterAll(async () => {
   await rm(directory, { recursive: true, force: true });
 });
 
-describe("blur_apply", () => {
+describe("tool definitions", () => {
+  it("exports exactly one tool, named blur", () => {
+    expect(tools.map(({ name }) => name)).toEqual(["blur"]);
+  });
+
+  it("describes the synonyms and warns that a blur is not redaction", () => {
+    const description = tools[0]?.description ?? "";
+    expect(description).toContain("pixelate");
+    expect(description).toContain("mosaic");
+    expect(description).toContain("not redaction");
+  });
+});
+
+describe("blur", () => {
   it.each(["gaussian", "pixelate", "motion"])(
     "%s processes a region of a file and leaves the rest",
     async (effect) => {
