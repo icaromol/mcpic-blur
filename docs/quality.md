@@ -188,7 +188,7 @@ scripts/
   check-licenses.mjs    dependency license allowlist
   check-dist.mjs        fails if the build contains analytics or tracking
   check-docker.sh       builds the Docker image and smoke tests it
-  test-e2e.sh           Chromium locally, every browser when CI is set
+  test-e2e.mjs          Chromium locally, every browser when CI is set
 docs/
   quality.md            this file
   hosting.md            where it runs, costs, how to move
