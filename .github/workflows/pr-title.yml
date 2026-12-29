@@ -11,30 +11,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  conventional-commit:
-    name: Conventional Commits title
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  # The job id is part of the check name: "pr-title / Conventional Commits title".
+  pr-title:
     permissions:
       pull-requests: read
-    steps:
-      - uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          types: |
-            feat
-            fix
-            perf
-            revert
-            docs
-            refactor
-            test
-            build
-            ci
-            chore
-            style
-          requireScope: false
-          subjectPattern: ^(?![A-Z]).+[^.]$
-          subjectPatternError: |
-            The subject "{subject}" must start lowercase and not end with a period.
+    uses: icaromol/mcpic-kit/.github/workflows/reusable-pr-title.yml@a9199de7fc9fefa27ef4f64821fa219fafc0dc62

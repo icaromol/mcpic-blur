@@ -145,7 +145,7 @@ This is the same model Photoshop uses for a Smart Filter with a layer mask, and 
 | Unit tests | Vitest | |
 | E2E tests | Playwright | Real browser checks for paste, URL load and export |
 | Package manager | pnpm | |
-| Hosting | Vercel Hobby | Free for a non-commercial project; pauses instead of billing. Docker image built and smoke-tested by `ci.yml` on `main`, and on every PR that changes the `Dockerfile`, `.dockerignore`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `server/**` or `security-headers.ts`, as the tested exit path ([docs/hosting.md](docs/hosting.md)) |
+| Hosting | Vercel Hobby | Free for a non-commercial project; pauses instead of billing. Docker image built and smoke-tested on every PR, on `main` and before each release (`scripts/check-docker.sh`), as the tested exit path ([docs/hosting.md](docs/hosting.md)) |
 
 Canvas 2D's `ctx.filter = 'blur()'` was considered and rejected: it only provides gaussian blur, and caniuse lists Safari on iOS as unsupported through 26.5, so it would need a second code path anyway.
 

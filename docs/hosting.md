@@ -31,7 +31,7 @@ On a VPS, Coolify or Dokploy give a Vercel-like dashboard on top of Docker. Hetz
 
 Start on **Vercel Hobby**. It costs nothing, it pauses instead of billing, and the project fits its non-commercial rule today.
 
-Write the proxy so that leaving Vercel means swapping one entry file (see [Portable layout](#portable-layout)), and build the Docker image in CI (`ci.yml`, on `main` and on PRs that change the `Dockerfile`, `.dockerignore`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `server/**` or `security-headers.ts`) from day one so the exit path is tested before it's needed.
+Write the proxy so that leaving Vercel means swapping one entry file (see [Portable layout](#portable-layout)), and build the Docker image in CI (`scripts/check-docker.sh`, on every PR, on `main` and before each release) from day one so the exit path is tested before it's needed.
 
 ## Vercel Hobby caveats
 
