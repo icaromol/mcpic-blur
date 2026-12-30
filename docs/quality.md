@@ -95,7 +95,7 @@ How the budget stays reachable:
 - `@jsquash/webp` is loaded only through `import()`, only where native WebP encoding is missing.
 - The i18n message files are compiled at build time (`@intlify/unplugin-vue-i18n`), so vue-i18n's message compiler is not shipped.
 
-Lighthouse and Core Web Vitals are checked by hand before a release. CI runners vary too much for a hard gate.
+Lighthouse and Core Web Vitals are checked by hand before merging a PR that releases. CI runners vary too much for a hard gate.
 
 ## Supported browsers
 
@@ -103,15 +103,10 @@ The latest two versions of Chrome, Edge, Firefox and Safari, plus iOS Safari and
 
 | Where | What runs |
 | --- | --- |
-| Every PR | Playwright on Chromium |
-| `main` | Playwright on Firefox and WebKit, and the Docker build with a smoke test |
-| A PR that changes anything besides documentation | Playwright on Firefox and WebKit too |
-| A PR that changes the `Dockerfile`, `.dockerignore`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `server/**` or `security-headers.ts` | The Docker build with a smoke test too |
-| By hand, before a release | Real Safari (macOS and iOS), and Firefox's default WebP/AVIF download |
+| Every PR, `main` and before each release | Playwright on Chromium, Firefox and WebKit, and the Docker build with a smoke test |
+| By hand, before merging a PR that releases | Real Safari (macOS and iOS), and Firefox's default WebP/AVIF download |
 
-A PR counts as documentation-only when every changed file is under `docs/`, `marketing/` or `brand/`, ends in `.md`, or is `LICENSE`. Every other change, including `src/`, `e2e/`, `package.json`, `pnpm-lock.yaml` and the workflows, runs the Firefox and WebKit job.
-
-In Firefox the e2e turns off the internal viewer for WebP and AVIF (`browser.download.viewableInternally.enabledTypes = ""` in `playwright.config.ts`), so downloads fire a download event. That means Firefox's default behaviour when downloading a WebP is not covered and is checked by hand before a release.
+In Firefox the e2e turns off the internal viewer for WebP and AVIF (`browser.download.viewableInternally.enabledTypes = ""` in `playwright.config.ts`), so downloads fire a download event. That means Firefox's default behaviour when downloading a WebP is not covered and is checked by hand before merging a PR that releases.
 
 ## Errors and user messages
 
@@ -148,12 +143,10 @@ A change is done when:
 
 | Job | Runs on | What it does |
 | --- | --- | --- |
-| Verify | Every PR and `main` | Frozen install, `check`, `test:coverage`, `build`, dist check, `build:server`, `size`, `pnpm audit --audit-level=high`, license check |
-| E2E (Chromium) | Every PR and `main` | Playwright with axe, report uploaded on failure |
-| E2E (Firefox, WebKit) | `main`, and every PR except one that only changes documentation | Same suite on the other engines, under `xvfb-run` because headless Firefox has no WebGL without a display |
-| Docker | `main`, and a PR that changes the `Dockerfile`, `.dockerignore`, `package.json`, `pnpm-lock.yaml`, `pnpm-workspace.yaml`, `server/**` or `security-headers.ts` | Builds the image, starts it, expects `/` to answer 200 and `/api/image` without a same-origin header to answer 403 |
+| `ci / Verify` | Every PR and `main` | Frozen install, `check`, `test`, `build`, `ci:extra` (`test:coverage`, dist check, `build:server`, `size`, `pnpm audit --audit-level=high`, license check, Docker build and smoke test), then Playwright with axe on Chromium, Firefox and WebKit under `xvfb-run` (headless Firefox has no WebGL without a display), report uploaded on failure |
+| Release | `main` | release-please opens the release PR; the same checks run on it; it is merged and published to npm |
 
-Workflows have read-only permissions, pin every action to a full commit SHA and do not persist credentials. `.github/workflows/security.yml` audits dependencies weekly and runs zizmor on any PR that touches a workflow.
+The CI workflows have read-only permissions (`release.yml` also has the write permissions it needs to merge the release PR and publish), pin every action to a full commit SHA and do not persist credentials. `.github/workflows/security.yml` audits dependencies weekly and runs zizmor on any PR that touches a workflow.
 
 ## Project layout
 
@@ -194,13 +187,15 @@ e2e/                    Playwright tests (*.e2e.ts) and helpers
 scripts/
   check-licenses.mjs    dependency license allowlist
   check-dist.mjs        fails if the build contains analytics or tracking
+  check-docker.sh       builds the Docker image and smoke tests it
+  test-e2e.mjs          Chromium locally, every browser when CI is set
 docs/
   quality.md            this file
   hosting.md            where it runs, costs, how to move
   research.md           competitor and technique research
   product/              backlog, status, decisions, feature specs
 .github/
-  workflows/            ci.yml, security.yml, release-please.yml
+  workflows/            ci.yml, pr-title.yml, release.yml, security.yml, dependency-review.yml
   dependabot.yml
 security-headers.ts     page CSP and security headers, single source for every host
 vercel.json             same headers (kept in sync by a test), maxDuration for api/image.ts

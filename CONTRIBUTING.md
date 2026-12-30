@@ -42,6 +42,7 @@ pnpm dev                        # http://localhost:5173
 | `pnpm test:e2e` | Playwright, against a production build served by `vite preview` |
 | `pnpm build` | Production build in `dist/` |
 | `pnpm build:server` | Build the Node entry for the Docker image |
+| `pnpm ci:extra` | The other checks CI runs after `pnpm build`, Docker build included (needs Docker) |
 
 Run `pnpm check` and `pnpm test` before you push. Run `pnpm test:e2e` when you touch loading, painting or export.
 
@@ -63,7 +64,7 @@ Do not skip the hook with `--no-verify`. If it fails on something you did not ch
 
 The repository uses **squash merge only**. The **pull request title** becomes the commit on `main`, so that is the one line that has to be right. It follows [Conventional Commits](https://www.conventionalcommits.org/): `type: short description` in the imperative, lowercase, no period. Commits inside your branch can say anything.
 
-[release-please](https://github.com/googleapis/release-please) reads those titles on `main` to pick the next version and write the changelog, so you never edit `CHANGELOG.md` or the `version` in `package.json`. A release is made in two steps: release-please opens a release pull request with the next version and the changelog, and the release only goes out when the maintainer merges that pull request.
+[release-please](https://github.com/googleapis/release-please) reads those titles on `main` to pick the next version and write the changelog, so you never edit `CHANGELOG.md` or the `version` in `package.json`. release-please opens a release pull request with the next version and the changelog. The release workflow then verifies that pull request, merges it and publishes to npm, with no manual approval: merging a `feat`, `fix`, `perf`, `revert` or breaking change ends in a publish.
 
 | Type | Use it for | Effect on the release |
 | --- | --- | --- |

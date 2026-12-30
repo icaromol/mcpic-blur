@@ -5,151 +5,17 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  HUSKY: "0"
-
 jobs:
-  verify:
-    name: Verify
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 26
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm test:coverage
-      - run: pnpm build
-      - run: node scripts/check-dist.mjs
-      - run: pnpm build:server
-      - run: pnpm size
-      - run: pnpm audit --audit-level=high
-      - run: node scripts/check-licenses.mjs
-
-  e2e-chromium:
-    name: E2E (Chromium)
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 26
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-report-chromium
-          path: playwright-report/
-          retention-days: 7
-          if-no-files-found: ignore
-
-  changes:
-    name: Changed paths
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    outputs:
-      browsers: ${{ steps.scope.outputs.browsers }}
-      docker: ${{ steps.scope.outputs.docker }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 2
-          persist-credentials: false
-      # On pull_request the checkout is the merge ref: HEAD is a merge commit whose first parent is the
-      # base branch tip, so with fetch-depth 2 `git diff HEAD^1 HEAD` is the whole PR, not its last commit.
-      - id: scope
-        env:
-          EVENT: ${{ github.event_name }}
-        run: |
-          if [ "$EVENT" = push ]; then
-            echo "browsers=true" >> "$GITHUB_OUTPUT"
-            echo "docker=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          files=$(git diff --name-only --no-renames HEAD^1 HEAD)
-          if grep -qE '^(Dockerfile|\.dockerignore|package\.json|pnpm-lock\.yaml|pnpm-workspace\.yaml|server/.*|security-headers\.ts)$' <<<"$files"; then
-            echo "docker=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "docker=false" >> "$GITHUB_OUTPUT"
-          fi
-          if grep -qvE '^(docs/|marketing/|brand/|LICENSE$)|\.md$' <<<"$files"; then
-            echo "browsers=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "browsers=false" >> "$GITHUB_OUTPUT"
-          fi
-
-  e2e-firefox-webkit:
-    name: E2E (Firefox, WebKit)
-    needs: changes
-    if: needs.changes.outputs.browsers == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 26
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps firefox webkit
-      # Headless Firefox has no WebGL without a display.
-      - run: xvfb-run --auto-servernum pnpm exec playwright test --project=firefox --project=webkit
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: failure()
-        with:
-          name: playwright-report-firefox-webkit
-          path: playwright-report/
-          retention-days: 7
-          if-no-files-found: ignore
-
-  docker:
-    name: Docker
-    needs: changes
-    if: needs.changes.outputs.docker == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - name: Build image
-        run: docker build --tag blur-my-image:ci .
-      - name: Smoke test
-        run: |
-          docker run --detach --name smoke --publish 3000:3000 blur-my-image:ci
-          trap 'docker logs smoke; docker rm --force smoke' EXIT
-
-          for _ in $(seq 1 30); do
-            curl --silent --output /dev/null http://localhost:3000/ && break
-            sleep 1
-          done
-
-          page=$(curl --silent --output /dev/null --write-out '%{http_code}' http://localhost:3000/)
-          proxy=$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            'http://localhost:3000/api/image?url=https%3A%2F%2Fexample.com%2Fimage.png')
-          echo "GET / -> $page (expected 200)"
-          echo "GET /api/image without same-origin header -> $proxy (expected 403)"
-          [ "$page" = 200 ] && [ "$proxy" = 403 ]
+  # The job id is part of the check name: "ci / Verify".
+  ci:
+    permissions:
+      contents: read
+    uses: icaromol/mcpic-kit/.github/workflows/reusable-verify.yml@a9199de7fc9fefa27ef4f64821fa219fafc0dc62
+    with:
+      browsers: chromium firefox webkit
